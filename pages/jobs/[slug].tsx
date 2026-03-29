@@ -1,13 +1,85 @@
 import * as React from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next'
 import sanityClient from '../../client'
-import { Badge, Box, Button, Flex } from '@chakra-ui/react'
-import { MediumText, SmallText, XSmallText } from '../../components/Typography'
+import { Box, Flex } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
-import Link from 'next/link'
 import { useTranslate } from '../../hooks/useTranslate'
 import Head from 'next/head'
+import { motion, AnimatePresence } from 'framer-motion'
+
+const MotionBox = motion(Box)
+
+const pageVariants = {
+  hidden: { opacity: 0 },
+  enter: { opacity: 1 },
+  exit: { opacity: 0 },
+}
+
+// ── Icons ────────────────────────────────────────────────────────────────────
+
+const ArrowLeftIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 12H5M12 5l-7 7 7 7" />
+  </svg>
+)
+
+const StarIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+)
+
+const CalendarIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+    <line x1="16" y1="2" x2="16" y2="6" />
+    <line x1="8" y1="2" x2="8" y2="6" />
+    <line x1="3" y1="10" x2="21" y2="10" />
+  </svg>
+)
+
+const LayersIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+)
+
+const CheckIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+)
+
+const CodeIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+  </svg>
+)
+
+const ExternalLinkIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <polyline points="15 3 21 3 21 9" />
+    <line x1="10" y1="14" x2="21" y2="3" />
+  </svg>
+)
+
+// ── Shared glass card style ───────────────────────────────────────────────────
+
+const glassCard = {
+  borderRadius: '20px',
+  background: 'rgba(255,255,255,0.07)',
+  border: '1px solid rgba(255,255,255,0.13)',
+  boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+  backdropFilter: 'blur(14px)',
+  WebkitBackdropFilter: 'blur(14px)',
+}
+
+// ── Data fetching ─────────────────────────────────────────────────────────────
 
 interface JobDetailProps {
   _createdAt: string
@@ -33,41 +105,34 @@ export const getStaticProps: GetStaticProps = async ({ locale, params }) => {
     *[_type == "jobs" && slug.current == "${params?.slug}"][0] {_createdAt,_id,"title":${title},"description":${description},"slug":slug.current,"mainImage":image.asset->url,"imageCollection":image_collection[]{asset->{url}},"tags":content.tags,"projectUrl":project_url,"sourceUrl":source_url}
   `
     const job = await sanityClient.fetch(query)
-
-    if (!job) {
-      return {
-        notFound: true,
-      }
-    }
-
+    if (!job) return { notFound: true }
     return { props: { ...job }, revalidate: 30 }
   } catch (e) {
-    return {
-      notFound: true,
-    }
+    return { notFound: true }
   }
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const jobs = await sanityClient.fetch(
-    `
-    *[_type == "jobs"] | order(_createdAt desc) {"slug":slug.current}
-  `
-  )
-
-  const pathsEn = jobs.map(({ slug }: { slug: string }) => {
-    const path = { params: { slug: slug }, locale: 'en' }
-    return path
-  })
-  const pathsTr = jobs.map(({ slug }: { slug: string }) => {
-    const path = { params: { slug: slug }, locale: 'tr' }
-    return path
-  })
-
-  const paths = [...pathsEn, ...pathsTr]
-
-  return { paths, fallback: 'blocking' }
+  const jobs = await sanityClient.fetch(`*[_type == "jobs"] | order(_createdAt desc) {"slug":slug.current}`)
+  const pathsEn = jobs.map(({ slug }: { slug: string }) => ({ params: { slug }, locale: 'en' }))
+  const pathsTr = jobs.map(({ slug }: { slug: string }) => ({ params: { slug }, locale: 'tr' }))
+  return { paths: [...pathsEn, ...pathsTr], fallback: 'blocking' }
 }
+
+// ── Tag colour palette ────────────────────────────────────────────────────────
+
+const TAG_PALETTE = [
+  { bg: 'rgba(167,139,250,0.15)', color: '#c4b5fd', border: 'rgba(167,139,250,0.3)' },
+  { bg: 'rgba(96,165,250,0.15)',  color: '#93c5fd', border: 'rgba(96,165,250,0.3)'  },
+  { bg: 'rgba(52,211,153,0.15)',  color: '#6ee7b7', border: 'rgba(52,211,153,0.3)'  },
+  { bg: 'rgba(251,191,36,0.15)',  color: '#fcd34d', border: 'rgba(251,191,36,0.3)'  },
+  { bg: 'rgba(251,113,133,0.15)', color: '#fda4af', border: 'rgba(251,113,133,0.3)' },
+  { bg: 'rgba(56,189,248,0.15)',  color: '#7dd3fc', border: 'rgba(56,189,248,0.3)'  },
+  { bg: 'rgba(244,114,182,0.15)', color: '#f9a8d4', border: 'rgba(244,114,182,0.3)' },
+  { bg: 'rgba(192,132,252,0.15)', color: '#d8b4fe', border: 'rgba(192,132,252,0.3)' },
+]
+
+// ── Component ─────────────────────────────────────────────────────────────────
 
 const JobDetail: NextPage<JobDetailProps> = ({
   _createdAt,
@@ -82,155 +147,389 @@ const JobDetail: NextPage<JobDetailProps> = ({
 }) => {
   const router = useRouter()
   const translate = useTranslate(router.locale)
+
+  const allImages = [mainImage, ...(imageCollection?.map(({ asset }) => asset.url) ?? [])]
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  // Derive highlights from description sentences
+  const highlights = (description ?? '')
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 10)
+    .slice(0, 4)
+
   return (
     <>
+      {/* Full-screen glassmorphism backdrop */}
+      <Box
+        position="fixed"
+        inset="0"
+        sx={{ backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}
+        background="rgba(0,0,0,0.25)"
+        zIndex={-1}
+        pointerEvents="none"
+      />
+
       <Head>
-        <title>{`${translate('jobs').head.headTitle} / ${title} `}</title>
+        <title>{`${translate('jobs').head.headTitle} / ${title}`}</title>
         <meta name="description" content={description} />
       </Head>
-      <Box
+
+      <MotionBox
+        variants={pageVariants}
+        initial="hidden"
+        animate="enter"
+        exit="exit"
+        transition={{ duration: 0.3 }}
         h="inherit"
-        id={`detail-container-box-${_id}`}
-        padding="1em"
-        bgColor="white"
-        overflowWrap="break-word"
+        overflowY="auto"
+        position="relative"
+        zIndex={1}
+        padding={{ base: '1.25em', md: '2em' }}
       >
-        {/* header */}
-        <Box id="detail-header">
-          <XSmallText textProps={{ color: 'blackAlpha.500' }}>
-            {title}
-          </XSmallText>
-        </Box>
-        <Flex
-          id="detail-wrapper"
-          justifyContent="space-between"
-          h="100%"
-          flexDir={{ xs: 'column', lg: 'row' }}
-        >
-          <Flex
-            id="left"
-            w={{ xs: '100%', lg: '70%' }}
-            h="100%"
-            flexDir="column"
+        {/* Max-width centred container */}
+        <Box maxW="1400px" mx="auto">
+
+          {/* ── Back button ── */}
+          <Box
+            as="button"
+            onClick={() => router.back()}
+            display="inline-flex"
+            alignItems="center"
+            gap="8px"
+            mb="1.5em"
+            px="16px"
+            py="8px"
+            borderRadius="full"
+            fontSize="14px"
+            fontWeight="500"
+            color="whiteAlpha.800"
+            sx={{ ...glassCard, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', cursor: 'pointer' }}
+            transition="all 0.2s"
+            _hover={{ color: 'white', background: 'rgba(255,255,255,0.12)' }}
           >
-            <Flex
-              flexDir={{ xs: 'column', lg: 'row' }}
-              display={{ xs: 'none', lg: 'flex' }}
-              h="50%"
-              w="100%"
-              id="image-collection-wrapper"
-            >
-              {imageCollection.map(({ asset }, index) => (
-                <Box key={index} w="100%" position="relative">
-                  <Image
-                    objectFit="contain"
-                    alt="collection-image"
-                    src={asset.url}
-                    layout="fill"
-                  />
-                </Box>
-              ))}
-            </Flex>
-            <Flex
-              h={{ xs: '100%', lg: '50%' }}
-              w="100%"
-              id="main-image-container"
-            >
-              <Box w="100%" position="relative">
-                <Image
-                  objectFit="contain"
-                  alt="collection-image"
-                  src={mainImage}
-                  layout="fill"
-                />
-              </Box>
-            </Flex>
-          </Flex>
-          <Flex id="right" w={{ xs: '100%', lg: '30%' }}>
-            <Flex
-              flex="1"
-              h="100%"
-              justifyContent="space-between"
-              flexDirection="column"
-              id="right-wrapper"
-            >
-              <Flex flexDirection="column" id="top">
-                <Box alignSelf="flex-end" id="published-at">
-                  <XSmallText textProps={{ color: 'blackAlpha.500' }}>
-                    {translate('jobs_detail').createdAtText}
-                  </XSmallText>
-                  <XSmallText textProps={{ color: 'blackAlpha.500' }}>
-                    {new Date(_createdAt).toLocaleDateString(router.locale)}
-                  </XSmallText>
-                </Box>
-                <Box id="title-header" maxW="70%" mb="1em">
-                  <MediumText
-                    textProps={{ fontWeight: 'bold', color: 'blackk' }}
+            <ArrowLeftIcon />
+            Back
+          </Box>
+
+          {/* ── Two-column grid ── */}
+          <Flex
+            gap="1.5em"
+            flexDir={{ base: 'column', lg: 'row' }}
+            alignItems="flex-start"
+          >
+
+            {/* ── LEFT: Image gallery ── */}
+            <Box w={{ base: '100%', lg: '55%' }} flexShrink={0}>
+
+              {/* Hero image */}
+              <Box
+                position="relative"
+                h={{ base: '280px', md: '400px', lg: '480px' }}
+                borderRadius="2xl"
+                overflow="hidden"
+                border="1px solid rgba(255,255,255,0.13)"
+                boxShadow="0 8px 32px rgba(0,0,0,0.3)"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeIndex}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    style={{ position: 'absolute', inset: 0 }}
                   >
-                    {title}
-                  </MediumText>
+                    <Image
+                      src={allImages[activeIndex]}
+                      alt="project-image"
+                      layout="fill"
+                      objectFit="cover"
+                      objectPosition="top"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Counter badge */}
+                <Box
+                  position="absolute"
+                  top="12px"
+                  right="12px"
+                  px="10px"
+                  py="4px"
+                  borderRadius="full"
+                  fontSize="12px"
+                  fontWeight="600"
+                  color="white"
+                  sx={{ ...glassCard, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+                >
+                  {activeIndex + 1} / {allImages.length}
                 </Box>
-                <Box id="tags">
-                  {tags.map((tag, index) => (
-                    <Badge
-                      m="0 0.1em 0 0.1em"
-                      colorScheme={
-                        index === 0
-                          ? 'linkedin'
-                          : index === 1
-                          ? 'orange'
-                          : 'facebook'
-                      }
-                      key={index}
-                    >
-                      {tag}
-                    </Badge>
-                  ))}
+              </Box>
+
+              {/* Thumbnails */}
+              <Flex mt="0.75em" gap="0.6em">
+                {allImages.map((src, i) => (
+                  <Box
+                    key={i}
+                    flex="1"
+                    minW="0"
+                    h={{ base: '64px', md: '80px' }}
+                    position="relative"
+                    borderRadius="xl"
+                    overflow="hidden"
+                    cursor="pointer"
+                    border={i === activeIndex ? '2px solid rgba(255,255,255,0.7)' : '1px solid rgba(255,255,255,0.13)'}
+                    transform={i === activeIndex ? 'scale(1.04)' : 'scale(1)'}
+                    transition="all 0.2s"
+                    onClick={() => setActiveIndex(i)}
+                    _hover={{ transform: 'scale(1.06)', border: '1px solid rgba(255,255,255,0.4)' }}
+                    sx={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+                  >
+                    <Image
+                      src={src}
+                      alt={`thumb-${i}`}
+                      layout="fill"
+                      objectFit="cover"
+                      objectPosition="top"
+                    />
+                  </Box>
+                ))}
+              </Flex>
+            </Box>
+
+            {/* ── RIGHT: Info cards ── */}
+            <Flex flex="1" flexDir="column" gap="1em" minW="0">
+
+              {/* Title card */}
+              <Box sx={glassCard} padding="1.5em">
+                {/* Featured badge */}
+                <Flex
+                  display="inline-flex"
+                  alignItems="center"
+                  gap="5px"
+                  px="10px"
+                  py="4px"
+                  mb="1em"
+                  borderRadius="full"
+                  fontSize="11px"
+                  fontWeight="700"
+                  letterSpacing="0.08em"
+                  textTransform="uppercase"
+                  color="#fcd34d"
+                  background="rgba(251,191,36,0.12)"
+                  border="1px solid rgba(251,191,36,0.3)"
+                >
+                  <StarIcon />
+                  Featured Project
+                </Flex>
+
+                <Box
+                  as="h1"
+                  fontSize={{ base: '22px', md: '26px' }}
+                  fontWeight="800"
+                  color="white"
+                  lineHeight="1.2"
+                  mb="0.75em"
+                >
+                  {title}
                 </Box>
 
-                <Box marginTop="3em" alignSelf="details">
-                  <Box id="descriptions">
-                    <SmallText
-                      textProps={{ color: 'black', lineHeight: 'taller' }}
-                    >
-                      {description}
-                    </SmallText>
+                <Box
+                  fontSize="14px"
+                  color="whiteAlpha.700"
+                  lineHeight="1.75"
+                  mb="1.25em"
+                >
+                  {description}
+                </Box>
+
+                {/* Metadata */}
+                <Flex gap="1.5em" flexWrap="wrap">
+                  <Flex alignItems="center" gap="6px" fontSize="13px" color="whiteAlpha.600">
+                    <CalendarIcon />
+                    {new Date(_createdAt).toLocaleDateString(router.locale)}
+                  </Flex>
+                  <Flex alignItems="center" gap="6px" fontSize="13px" color="whiteAlpha.600">
+                    <LayersIcon />
+                    Project
+                  </Flex>
+                </Flex>
+              </Box>
+
+              {/* Tech stack card */}
+              {tags?.length > 0 && (
+                <Box sx={glassCard} padding="1.5em">
+                  <Box
+                    as="h3"
+                    fontSize="13px"
+                    fontWeight="700"
+                    letterSpacing="0.08em"
+                    textTransform="uppercase"
+                    color="whiteAlpha.500"
+                    mb="1em"
+                  >
+                    Tech Stack
                   </Box>
+                  <Flex flexWrap="wrap" gap="8px">
+                    {tags.map((tag, index) => {
+                      const c = TAG_PALETTE[index % TAG_PALETTE.length]
+                      return (
+                        <Box
+                          key={index}
+                          as="span"
+                          px="12px"
+                          py="5px"
+                          borderRadius="full"
+                          fontSize="13px"
+                          fontWeight="500"
+                          backgroundColor={c.bg}
+                          color={c.color}
+                          border="1px solid"
+                          borderColor={c.border}
+                          transition="transform 0.15s"
+                          _hover={{ transform: 'scale(1.06)' }}
+                          cursor="default"
+                        >
+                          {tag}
+                        </Box>
+                      )
+                    })}
+                  </Flex>
                 </Box>
-              </Flex>
-              <Flex flexDirection="column" padding="1em" alignItems="flex-end">
-                <Box m="0.3em">
-                  <Link href={sourceUrl ?? '#'} passHref>
-                    <a target="_blank">
-                      <Button
-                        colorScheme="whatsapp"
-                        disabled={!sourceUrl}
-                        id="go-to-source-button"
-                      >
-                        {translate('jobs_detail').goToSourceButtonText}
-                      </Button>
-                    </a>
-                  </Link>
+              )}
+
+              {/* Highlights card */}
+              {highlights.length > 0 && (
+                <Box sx={glassCard} padding="1.5em">
+                  <Box
+                    as="h3"
+                    fontSize="13px"
+                    fontWeight="700"
+                    letterSpacing="0.08em"
+                    textTransform="uppercase"
+                    color="whiteAlpha.500"
+                    mb="1em"
+                  >
+                    Key Highlights
+                  </Box>
+                  <Flex flexDir="column" gap="10px">
+                    {highlights.map((point, i) => (
+                      <Flex key={i} alignItems="flex-start" gap="10px">
+                        <Box
+                          flexShrink={0}
+                          mt="2px"
+                          w="20px"
+                          h="20px"
+                          borderRadius="full"
+                          background="rgba(52,211,153,0.15)"
+                          border="1px solid rgba(52,211,153,0.3)"
+                          display="flex"
+                          alignItems="center"
+                          justifyContent="center"
+                          color="#6ee7b7"
+                        >
+                          <CheckIcon />
+                        </Box>
+                        <Box fontSize="14px" color="whiteAlpha.700" lineHeight="1.6">
+                          {point}
+                        </Box>
+                      </Flex>
+                    ))}
+                  </Flex>
                 </Box>
-                <Box m="0.3em">
-                  <Link href={projectUrl ?? ''} passHref>
-                    <a target="_blank">
-                      <Button
-                        colorScheme="teal"
-                        disabled={!projectUrl}
-                        id="go-to-site-button"
-                      >
-                        {translate('jobs_detail').goToProjectButtonText}
-                      </Button>
-                    </a>
-                  </Link>
-                </Box>
-              </Flex>
+              )}
+
             </Flex>
           </Flex>
-        </Flex>
-      </Box>
+
+          {/* ── Bottom action bar ── */}
+          <Box
+            mt="1.5em"
+            sx={glassCard}
+            padding={{ base: '1.25em 1.5em', md: '1.25em 2em' }}
+          >
+            <Flex
+              justifyContent="space-between"
+              alignItems="center"
+              flexWrap="wrap"
+              gap="1em"
+            >
+              <Box>
+                <Box fontSize="15px" fontWeight="600" color="white" mb="2px">
+                  Interested in this project?
+                </Box>
+                <Box fontSize="13px" color="whiteAlpha.500">
+                  Check out the live demo or explore the source code.
+                </Box>
+              </Box>
+
+              <Flex gap="0.75em" flexWrap="wrap">
+                {projectUrl && (
+                  <Box
+                    as="a"
+                    href={projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    display="inline-flex"
+                    alignItems="center"
+                    gap="7px"
+                    px="20px"
+                    py="10px"
+                    borderRadius="xl"
+                    fontSize="14px"
+                    fontWeight="600"
+                    color="white"
+                    background="rgba(99,102,241,0.8)"
+                    border="1px solid rgba(139,92,246,0.5)"
+                    transition="all 0.2s"
+                    _hover={{
+                      transform: 'scale(1.04)',
+                      background: 'rgba(99,102,241,1)',
+                      boxShadow: '0 0 20px rgba(99,102,241,0.5)',
+                    }}
+                  >
+                    <ExternalLinkIcon />
+                    {translate('jobs_detail').goToProjectButtonText}
+                  </Box>
+                )}
+                {sourceUrl && (
+                  <Box
+                    as="a"
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    display="inline-flex"
+                    alignItems="center"
+                    gap="7px"
+                    px="20px"
+                    py="10px"
+                    borderRadius="xl"
+                    fontSize="14px"
+                    fontWeight="600"
+                    color="whiteAlpha.800"
+                    background="rgba(255,255,255,0.07)"
+                    border="1px solid rgba(255,255,255,0.15)"
+                    transition="all 0.2s"
+                    _hover={{
+                      transform: 'scale(1.04)',
+                      color: 'white',
+                      background: 'rgba(255,255,255,0.12)',
+                      boxShadow: '0 0 16px rgba(255,255,255,0.1)',
+                    }}
+                  >
+                    <CodeIcon />
+                    {translate('jobs_detail').goToSourceButtonText}
+                  </Box>
+                )}
+              </Flex>
+            </Flex>
+          </Box>
+
+        </Box>
+      </MotionBox>
     </>
   )
 }
+
 export default JobDetail
