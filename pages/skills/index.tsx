@@ -1,21 +1,13 @@
-import {
-  CircularProgress,
-  CircularProgressLabel,
-  Divider,
-  Flex,
-  HStack,
-  VStack,
-} from '@chakra-ui/react'
+import { Box, Flex, VStack, Text } from '@chakra-ui/react'
 import sanityClient from '../../client'
 import { useRouter } from 'next/router'
 import { GetStaticProps, NextPage } from 'next/types'
 import * as React from 'react'
-import { LargeText, XSmallText } from '../../components/Typography'
 import { useTranslate } from '../../hooks/useTranslate'
 import { motion } from 'framer-motion'
 import Head from 'next/head'
 
-const MotionBox = motion(VStack)
+const MotionBox = motion(Box)
 
 const variants = {
   hidden: { opacity: 0 },
@@ -72,6 +64,48 @@ export const getStaticProps: GetStaticProps<SkillsPropsI> = async () => {
   }
 }
 
+const SkillTag: React.FC<{ name: string }> = ({ name }) => {
+  const router = useRouter()
+
+  const handleClick = () => {
+    router.push({ pathname: '/jobs', query: { skill: name } })
+  }
+
+  return (
+    <Box
+      as="button"
+      onClick={handleClick}
+      border="1px solid"
+      borderColor="whiteAlpha.300"
+      px="5"
+      py="2.5"
+      fontSize="sm"
+      letterSpacing="widest"
+      color="whiteAlpha.800"
+      bg="rgba(255,255,255,0.03)"
+      textTransform="uppercase"
+      fontWeight="medium"
+      whiteSpace="nowrap"
+      transition="all 0.2s"
+      cursor="pointer"
+      _hover={{ borderColor: 'whiteAlpha.600', bg: 'whiteAlpha.100', color: 'white' }}
+    >
+      {name}
+    </Box>
+  )
+}
+
+interface SkillsShowCaseProps {
+  skills: SkillsType['skills']
+}
+const SkillsShowCase: React.FC<SkillsShowCaseProps> = ({ skills }) => (
+  <Flex flexWrap="wrap" gap="2" justify={{ base: 'center', md: 'flex-start' }}>
+    {skills.map(({ _key, skill_name }) => (
+      <SkillTag key={_key} name={skill_name} />
+    ))}
+  </Flex>
+)
+
 const Skills: NextPage<SkillsPropsI> = ({ backend, frontend, languages }) => {
   const router = useRouter()
   const translate = useTranslate(router.locale)
@@ -86,120 +120,140 @@ const Skills: NextPage<SkillsPropsI> = ({ backend, frontend, languages }) => {
         />
       </Head>
       <MotionBox
-        id="skills-container"
-        variants={variants} // Pass the variant object into Framer Motion
-        initial="hidden" // Set the initial state to variants.hidden
-        animate="enter" // Animated state to variants.enter
+        variants={variants}
+        initial="hidden"
+        animate="enter"
         exit="exit"
         transition={{ duration: 0.3 }}
-        rowGap={{ base: '1em', '2xl': '5em' }}
-        px={{ base: '1em', md: '5em' }}
-        pb={{ base: '3em', md: '5em' }}
-        spacing="0"
-        h="auto"
-        justifyContent="space-between"
+        height="100%"
+        overflowY="auto"
+        padding={{ base: '2em 1.5em', md: '3em 3em' }}
+        background="rgba(10, 10, 15, 0.45)"
       >
-        <VStack
-          w="full"
-          justifyContent="flex-start"
-          alignItems="flex-start"
-          id="skills-header"
-        >
-          <Flex justifyContent="center">
-            <LargeText textProps={{ fontWeight: 'hairline' }}>
-              {translate('skills').header}
-            </LargeText>
-          </Flex>
-          <Divider mt="1em" w={{ xs: '100%', lg: '100%' }} />
-        </VStack>
-
-        <VStack w="full" rowGap="1em" id="languages">
-          <HStack w="full" justifyContent="center">
-            <LargeText>{translate('skills').subHeadline1}</LargeText>
-            <Divider mt="1em" w={{ xs: '100%', lg: '100%' }} />
-          </HStack>
-          <VStack
-            w="full"
-            flexWrap="wrap"
-            justifyContent="flex-start"
-            alignItems="flex-start"
+        {/* Root node */}
+        <Flex justifyContent="center">
+          <Box
+            border="1px solid"
+            borderColor="whiteAlpha.400"
+            px={{ base: '8', md: '16' }}
+            py="3"
+            textAlign="center"
           >
-            <SkillsShowCase skills={languages.skills} />
-          </VStack>
-        </VStack>
-        <VStack w="full" id="frontend">
-          <HStack w="full" justifyContent="center">
-            <LargeText>Frontend</LargeText>
-            <Divider mt="1em" w={{ xs: '100%', lg: '100%' }} />
-          </HStack>
-          <VStack w="full" justifyContent="flex-start" alignItems="flex-start">
+            <Text
+              color="white"
+              fontSize={{ base: 'md', md: 'lg' }}
+              fontWeight="bold"
+              letterSpacing="widest"
+              textTransform="uppercase"
+            >
+              My Skills
+            </Text>
+          </Box>
+        </Flex>
+
+        {/* Tree connector: vertical → horizontal → two verticals */}
+        <Box
+          position="relative"
+          w={{ base: '80%', md: '65%' }}
+          h="60px"
+          mx="auto"
+          display={{ base: 'none', md: 'block' }}
+        >
+          {/* center vertical down from root */}
+          <Box
+            position="absolute"
+            top="0"
+            left="50%"
+            transform="translateX(-50%)"
+            w="1px"
+            h="30px"
+            bg="whiteAlpha.400"
+          />
+          {/* horizontal bar */}
+          <Box
+            position="absolute"
+            top="30px"
+            left="0"
+            right="0"
+            h="1px"
+            bg="whiteAlpha.400"
+          />
+          {/* left vertical down */}
+          <Box
+            position="absolute"
+            top="30px"
+            left="0"
+            w="1px"
+            h="30px"
+            bg="whiteAlpha.400"
+          />
+          {/* right vertical down */}
+          <Box
+            position="absolute"
+            top="30px"
+            right="0"
+            w="1px"
+            h="30px"
+            bg="whiteAlpha.400"
+          />
+        </Box>
+
+        {/* Mobile spacer */}
+        <Box h="4" display={{ base: 'block', md: 'none' }} />
+
+        {/* Frontend & Backend branches */}
+        <Flex
+          w="full"
+          gap={{ base: '6', md: '8' }}
+          direction={{ base: 'column', md: 'row' }}
+          align={{ base: 'stretch', md: 'flex-start' }}
+        >
+          <VStack flex="1" align="flex-start" spacing="3">
+            <Text
+              color="whiteAlpha.500"
+              fontSize="2xs"
+              letterSpacing="widest"
+              textTransform="uppercase"
+              display={{ base: 'block', md: 'none' }}
+            >
+              Frontend
+            </Text>
             <SkillsShowCase skills={frontend.skills} />
           </VStack>
-        </VStack>
-        <VStack w="full" id="backend">
-          <HStack w="full" justifyContent="center">
-            <LargeText>Backend</LargeText>
-            <Divider mt="1em" w={{ xs: '100%', lg: '100%' }} />
-          </HStack>
-          <VStack
-            w="full"
-            flexWrap="wrap"
-            justifyContent="flex-start"
-            alignItems="flex-start"
-          >
+
+          <VStack flex="1" align="flex-start" spacing="3">
+            <Text
+              color="whiteAlpha.500"
+              fontSize="2xs"
+              letterSpacing="widest"
+              textTransform="uppercase"
+              display={{ base: 'block', md: 'none' }}
+            >
+              Backend
+            </Text>
             <SkillsShowCase skills={backend.skills} />
           </VStack>
+        </Flex>
+
+        {/* Languages section */}
+        <VStack
+          w="full"
+          mt={{ base: '8', md: '10' }}
+          spacing="3"
+          align={{ base: 'center', md: 'flex-start' }}
+        >
+          <Text
+            color="whiteAlpha.500"
+            fontSize="2xs"
+            letterSpacing="widest"
+            textTransform="uppercase"
+          >
+            {translate('skills').subHeadline1}
+          </Text>
+          <SkillsShowCase skills={languages.skills} />
         </VStack>
       </MotionBox>
     </>
-  )
-}
-
-interface SkillsShowCaseProps {
-  skills: {
-    _key: string
-    skill_name: string
-    skill_value: number
-  }[]
-}
-const SkillsShowCase: React.FC<SkillsShowCaseProps> = ({ skills }) => {
-  return (
-    <HStack
-      flexWrap="wrap"
-      justifyContent={{ base: 'center', md: 'flex-start' }}
-      alignItems={{ base: 'center', md: 'flex-start' }}
-      rowGap="0.5em"
-      columnGap="0.5em"
-      color="#fff"
-      margin="0"
-      spacing="0"
-      w="full"
-    >
-      {skills.map(({ _key, skill_name, skill_value }) => {
-        return (
-          <VStack
-            alignItems="center"
-            display="flex"
-            flexDir="column"
-            key={_key}
-            textAlign="center"
-          >
-            <CircularProgress
-              value={skill_value}
-              id={skill_name}
-              color={skill_value > 50 ? 'green' : 'orange'}
-              size="100px"
-              thickness="5px"
-            >
-              <CircularProgressLabel color="#fff">
-                {skill_value}%
-              </CircularProgressLabel>
-            </CircularProgress>
-            <XSmallText>{skill_name}</XSmallText>
-          </VStack>
-        )
-      })}
-    </HStack>
   )
 }
 
