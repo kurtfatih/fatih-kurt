@@ -24,6 +24,23 @@ export const chakraConfig = {
       'html::-webkit-scrollbar, body::-webkit-scrollbar': {
         display: 'none',
       },
+      '@keyframes rotateBorder': {
+        '0%': { backgroundPosition: '0% 50%' },
+        '50%': { backgroundPosition: '100% 50%' },
+        '100%': { backgroundPosition: '0% 50%' },
+      },
+      '.animated-border-wrap': {
+        position: 'relative',
+        borderRadius: '9999px',
+        padding: '2px',
+        background: 'linear-gradient(270deg, #ff6ec4, #7873f5, #4adede, #ff6ec4)',
+        backgroundSize: '300% 300%',
+        animation: 'rotateBorder 3s ease infinite',
+      },
+      '.animated-border-inner': {
+        borderRadius: '9999px',
+        overflow: 'hidden',
+      },
       li: {
         listStyleType: 'none',
       },

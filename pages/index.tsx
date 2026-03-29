@@ -80,6 +80,78 @@ const Home: NextPage = () => {
           {t('home').heroSubTitle}
         </Text>
 
+        {/* Experience & Upwork badges */}
+        <Flex gap={3} mt={2} flexWrap="wrap" justifyContent="center">
+          <Flex
+            px={4}
+            py={2}
+            borderRadius="full"
+            background="whiteAlpha.100"
+            border="1px solid"
+            borderColor="whiteAlpha.300"
+            alignItems="center"
+            gap={2}
+          >
+            <Text fontSize="xs" color="whiteAlpha.900" fontWeight="500">
+              {t('home').heroBadge1}
+            </Text>
+          </Flex>
+
+          <Link href="https://www.upwork.com/freelancers/~019073071890961c3b?mp_source=share" passHref>
+            <a target="_blank" rel="noopener noreferrer">
+              <Flex
+                px={4}
+                py={2}
+                borderRadius="full"
+                background="whiteAlpha.100"
+                border="1px solid"
+                borderColor="whiteAlpha.300"
+                alignItems="center"
+                gap={2}
+                cursor="pointer"
+                _hover={{ background: 'whiteAlpha.200', borderColor: 'whiteAlpha.500' }}
+                transition="all 0.2s"
+              >
+                <Text fontSize="xs" color="green.300" fontWeight="600">
+                  ★
+                </Text>
+                <Text fontSize="xs" color="whiteAlpha.900" fontWeight="500">
+                  {t('home').heroBadge2}
+                </Text>
+                <Text fontSize="xs" color="whiteAlpha.600">
+                  ·
+                </Text>
+                <Text fontSize="xs" color="green.300" fontWeight="500">
+                  {t('home').heroBadge2Sub}
+                </Text>
+              </Flex>
+            </a>
+          </Link>
+          <Link href="https://cal.com/fatih-kurt-czxjxy/30min" passHref>
+            <a target="_blank" rel="noopener noreferrer" className="animated-border-wrap">
+              <Flex
+                className="animated-border-inner"
+                px={4}
+                py={2}
+                background="rgba(10,10,20,0.75)"
+                backdropFilter="blur(10px)"
+                alignItems="center"
+                gap={2}
+                cursor="pointer"
+                _hover={{ background: 'rgba(30,30,50,0.85)' }}
+                transition="all 0.2s"
+              >
+                <Text fontSize="xs" color="blue.300" fontWeight="600">
+                  📅
+                </Text>
+                <Text fontSize="xs" color="whiteAlpha.900" fontWeight="500">
+                  {t('home').heroBadge3}
+                </Text>
+              </Flex>
+            </a>
+          </Link>
+        </Flex>
+
         {/* Social icons + CV */}
         <Flex gap={4} mt={4} alignItems="center">
           <Link href="https://github.com/kurtfatih" passHref>
@@ -141,13 +213,19 @@ const Home: NextPage = () => {
                 })
               }
             }}
-            borderRadius="35px"
-            padding="1em"
-            background="purpleToBlue"
-            _hover={{ transform: 'scale(1.1)' }}
-            _active={{ background: 'black' }}
+            borderRadius="full"
+            px={6}
+            py={2}
+            height="auto"
+            background="linear-gradient(135deg, rgba(128, 0, 255, 0.35), rgba(0, 100, 255, 0.35))"
+            border="1px solid"
+            borderColor="whiteAlpha.300"
+            backdropFilter="blur(10px)"
+            _hover={{ background: 'linear-gradient(135deg, rgba(128, 0, 255, 0.55), rgba(0, 100, 255, 0.55))', borderColor: 'whiteAlpha.500', transform: 'scale(1.05)' }}
+            _active={{ background: 'linear-gradient(135deg, rgba(128, 0, 255, 0.7), rgba(0, 100, 255, 0.7))' }}
+            transition="all 0.2s"
           >
-            <Text fontSize="xs" fontWeight="hairline" color="white">
+            <Text fontSize="xs" fontWeight="500" color="whiteAlpha.900">
               {t('home').heroButtonText}
             </Text>
           </Button>
