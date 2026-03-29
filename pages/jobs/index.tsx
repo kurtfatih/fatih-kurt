@@ -1,11 +1,20 @@
 import * as React from 'react'
 import sanityClient from '../../client'
 import { ShowCaseCard } from '../../components/ShowCaseCard'
-import { Box, Flex } from '@chakra-ui/react'
+import { Box, SimpleGrid } from '@chakra-ui/react'
 import { GetStaticProps, NextPage } from 'next'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
 import { useTranslate } from '../../hooks/useTranslate'
+import { motion } from 'framer-motion'
+
+const MotionBox = motion(Box)
+
+const variants = {
+  hidden: { opacity: 0 },
+  enter: { opacity: 1 },
+  exit: { opacity: 0 },
+}
 
 interface PostsProps {
   posts: {
@@ -16,6 +25,8 @@ interface PostsProps {
     slug: string
     imageUrl: string
     tags: string[]
+    sourceUrl: string
+    projectUrl: string
   }[]
 }
 
@@ -29,7 +40,7 @@ export const getStaticProps: GetStaticProps<PostsProps> = async ({
     : 'content.description.en'
 
   const query = `
-    *[_type == "jobs"] | order(order asc) {_createdAt,_id,order,"title":${title},"description":${description},"slug":slug.current,"imageUrl": image.asset->url,"tags":content.tags}
+    *[_type == "jobs"] | order(order asc) {_createdAt,_id,order,"title":${title},"description":${description},"slug":slug.current,"imageUrl": image.asset->url,"tags":content.tags,"sourceUrl":source_url,"projectUrl":project_url}
   `
   try {
     const posts = await sanityClient.fetch(query)
@@ -54,6 +65,8 @@ type JobItems = {
   title: string
   img: { _alt: string; src: string }
   slug: string
+  sourceUrl: string
+  projectUrl: string
 }[]
 
 const Jobs: NextPage<PostsProps> = ({ posts }) => {
@@ -62,7 +75,7 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
   const router = useRouter()
   const translate = useTranslate(router.locale)
   const jobsItems: JobItems = posts.map(
-    ({ _id, description, tags, title, imageUrl, slug }) => {
+    ({ _id, description, tags, title, imageUrl, slug, sourceUrl, projectUrl }) => {
       const newJobItem = {
         id: _id,
         title,
@@ -70,6 +83,8 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
         img: { _alt: 'ipsum', src: imageUrl },
         slug,
         tags,
+        sourceUrl,
+        projectUrl,
       }
       return newJobItem
     }
@@ -81,6 +96,18 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
 
   return (
     <>
+      {/* Full-screen glassmorphism overlay over background image */}
+      <Box
+        position="fixed"
+        inset="0"
+        sx={{
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+        }}
+        background="rgba(0, 0, 0, 0.25)"
+        zIndex={-1}
+        pointerEvents="none"
+      />
       <Head>
         <title>{translate('jobs').head.headTitle}</title>
         <meta
@@ -88,17 +115,27 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
           content={translate('jobs').head.headDescription}
         />
       </Head>
-      <Box h="100%" padding="3em" id="jobs-container">
-        <Flex
+      <MotionBox
+        variants={variants}
+        initial="hidden"
+        animate="enter"
+        exit="exit"
+        transition={{ duration: 0.3 }}
+        h="100%"
+        overflowY="auto"
+        padding={{ base: '2em 1.5em', md: '3em' }}
+        background="transparent"
+        position="relative"
+        zIndex={1}
+        id="jobs-container"
+      >
+        <SimpleGrid
           id="jobs-wrapper"
-          alignItems="flex-start"
-          justifyContent="space-evenly"
-          h="100%"
+          columns={{ base: 1, md: 2, lg: 3 }}
+          gap="1.5em"
           margin="auto"
-          flexWrap="wrap"
-          rowGap="1em"
         >
-          {jobsItems.map(({ id, slug, tags, description, img, title }) => {
+          {jobsItems.map(({ id, slug, tags, description, img, title, sourceUrl, projectUrl }) => {
             return (
               <ShowCaseCard
                 onClick={handleShowCaseCardClick}
@@ -109,11 +146,13 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
                 title={title}
                 img={img}
                 createdAt="new"
+                sourceUrl={sourceUrl}
+                projectUrl={projectUrl}
               />
             )
           })}
-        </Flex>
-      </Box>
+        </SimpleGrid>
+      </MotionBox>
     </>
   )
 }

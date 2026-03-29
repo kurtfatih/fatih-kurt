@@ -7,13 +7,10 @@ export const Section: React.FC = ({ children }) => {
       as="section"
       sx={{
         '&::-webkit-scrollbar': {
-          width: '1em',
-          borderRadius: '0.5em',
-          backgroundColor: `rgba(255, 255, 255 ,0.5)`,
+          display: 'none',
         },
-        '&::-webkit-scrollbar-thumb': {
-          backgroundColor: `rgba(0, 0, 0 ,0.7)`,
-        },
+        scrollbarWidth: 'none',
+        msOverflowStyle: 'none',
       }}
       overflowY="auto"
       overflowX="hidden"

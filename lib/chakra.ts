@@ -17,6 +17,13 @@ export const chakraConfig = {
         backgroundSize: 'cover',
         backgroundBlendMode: 'multiply',
       },
+      'html, body': {
+        scrollbarWidth: 'none',
+        msOverflowStyle: 'none',
+      },
+      'html::-webkit-scrollbar, body::-webkit-scrollbar': {
+        display: 'none',
+      },
       li: {
         listStyleType: 'none',
       },
