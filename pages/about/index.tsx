@@ -21,6 +21,18 @@ const About: NextPage = () => {
 
   return (
     <>
+      {/* Full-screen glassmorphism overlay over background image */}
+      <Box
+        position="fixed"
+        inset="0"
+        sx={{
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+        }}
+        background="rgba(0, 0, 0, 0.25)"
+        zIndex={-1}
+        pointerEvents="none"
+      />
       <Head>
         <title>{a.head.headTitle}</title>
         <meta name="description" content={a.head.headDescription} />
@@ -35,7 +47,9 @@ const About: NextPage = () => {
         height="100%"
         overflowY="auto"
         padding={{ base: '2em 1.5em', md: '3em 3em' }}
-        background="rgba(10, 10, 15, 0.45)"
+        background="transparent"
+        position="relative"
+        zIndex={1}
       >
         {/* Page title */}
         <Text fontSize={{ base: '3xl', md: '4xl' }} fontWeight="bold" color="white" mb={16}>
