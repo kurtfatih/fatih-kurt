@@ -1,14 +1,12 @@
-import { Box, Divider, Flex, ListItem, UnorderedList } from '@chakra-ui/react'
+import { Box, Flex, Text, Link as ChakraLink } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { NextPage } from 'next/types'
-import * as React from 'react'
-import { LargeText, MediumText, SmallText } from '../../components/Typography'
 import { useTranslate } from '../../hooks/useTranslate'
 
-const MotionBox = motion(Flex)
+const MotionBox = motion(Box)
 
 const variants = {
   hidden: { opacity: 0 },
@@ -18,102 +16,91 @@ const variants = {
 
 const About: NextPage = () => {
   const router = useRouter()
-  const translate = useTranslate(router.locale)
+  const t = useTranslate(router.locale)
+  const a = t('aboutme')
+
   return (
     <>
       <Head>
-        <title>{translate('aboutme').head.headTitle}</title>
-        <meta
-          name="description"
-          content={translate('aboutme').head.headDescription}
-        />
+        <title>{a.head.headTitle}</title>
+        <meta name="description" content={a.head.headDescription} />
       </Head>
+
       <MotionBox
-        variants={variants} // Pass the variant object into Framer Motion
-        initial="hidden" // Set the initial state to variants.hidden
-        animate="enter" // Animated state to variants.enter
+        variants={variants}
+        initial="hidden"
+        animate="enter"
         exit="exit"
         transition={{ duration: 0.3 }}
         height="100%"
-        padding={{ xs: '0', md: '2em' }}
-        flexDirection="column"
+        overflowY="auto"
+        padding={{ base: '2em 1.5em', md: '3em 3em' }}
+        background="rgba(10, 10, 15, 0.45)"
       >
-        <Box id="about-me-header-container" marginBottom="1em">
-          <Flex justifyContent={'center'}>
-            <LargeText>{translate('aboutme').header}</LargeText>
+        {/* Page title */}
+        <Text fontSize={{ base: '3xl', md: '4xl' }} fontWeight="bold" color="white" mb={16}>
+          {a.header}
+        </Text>
+
+        {/* Greetings */}
+        <Box mb={8}>
+          <Flex alignItems="center" gap={3} mb={6}>
+            <Text fontSize="2xl">🧑</Text>
+            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
+              {a.greetings.headline}
+            </Text>
           </Flex>
-        </Box>
-        <Divider m="1.5em 0" orientation="horizontal" />
-        <Box padding="1em" lineHeight="1.8em">
-          <MediumText>{translate('aboutme').greetings.headline}</MediumText>
-          <Box padding="1em">
-            <SmallText>{translate('aboutme').greetings.subtext1}</SmallText>
-            <SmallText>{translate('aboutme').greetings.subtext2}</SmallText>
-            <UnorderedList mt="0.4em">
-              <ListItem>
-                <SmallText>{translate('aboutme').greetings.subtext3}</SmallText>
-              </ListItem>
-              <ListItem>
-                <SmallText>{translate('aboutme').greetings.subtext4}</SmallText>
-              </ListItem>
-            </UnorderedList>
+          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
+            <Text>{a.greetings.subtext1}</Text>
+            <Text mt={2}>{a.greetings.subtext2}</Text>
+            <Text mt={1}>{a.greetings.subtext3}</Text>
+            <Text mt={1}>{a.greetings.subtext4}</Text>
           </Box>
         </Box>
-        <Divider m="1.5em 0" orientation="horizontal" />
-        <Box padding="1em" lineHeight="1.8em">
-          <MediumText>{translate('aboutme').social.headline}</MediumText>
-          <Box padding="1em">
-            <UnorderedList>
-              <ListItem>
-                <Link
-                  href="https://www.youtube.com/channel/UCDyFIpOt_mOYvT_scc1MzcQ"
-                  passHref
-                >
-                  <a target="_blank">
-                    <SmallText>Youtube</SmallText>
-                  </a>
-                </Link>
-              </ListItem>
-              <ListItem>
-                <Link href="mailto:fatihkurt387@gmail.com" passHref>
-                  <a target="_blank">
-                    <SmallText>Email</SmallText>
-                  </a>
-                </Link>
-              </ListItem>
-              <ListItem>
-                <Link
-                  href="https://www.linkedin.com/in/fatih-kurt387/"
-                  passHref
-                >
-                  <a target="_blank">
-                    <SmallText>LinkedIn</SmallText>
-                  </a>
-                </Link>
-              </ListItem>
-            </UnorderedList>
+
+        {/* Social */}
+        <Box mb={8}>
+          <Flex alignItems="center" gap={3} mb={6}>
+            <Text fontSize="2xl">🌐</Text>
+            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
+              {a.social.headline}
+            </Text>
+          </Flex>
+          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
+            <Link href="https://www.youtube.com/channel/UCDyFIpOt_mOYvT_scc1MzcQ" passHref>
+              <ChakraLink target="_blank" display="block">{a.social.subLinkText1}</ChakraLink>
+            </Link>
+            <Link href="mailto:fatihkurt387@gmail.com" passHref>
+              <ChakraLink target="_blank" display="block">{a.social.subLinkText2}</ChakraLink>
+            </Link>
+            <Link href="https://www.linkedin.com/in/fatih-kurt387/" passHref>
+              <ChakraLink target="_blank" display="block">{a.social.subLinkText23}</ChakraLink>
+            </Link>
           </Box>
         </Box>
-        <Divider m="1.5em 0" orientation="horizontal" />
-        <Box padding="1em" lineHeight="1.8em">
-          <MediumText>{translate('aboutme').languages.headline}</MediumText>
-          <Box padding="1em">
-            <UnorderedList>
-              <ListItem>
-                <SmallText>{translate('aboutme').languages.subText1}</SmallText>
-              </ListItem>
-              <ListItem>
-                <SmallText>{translate('aboutme').languages.subText2}</SmallText>
-              </ListItem>
-            </UnorderedList>
+
+        {/* Languages */}
+        <Box mb={8}>
+          <Flex alignItems="center" gap={3} mb={6}>
+            <Text fontSize="2xl">🗣️</Text>
+            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
+              {a.languages.headline}
+            </Text>
+          </Flex>
+          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
+            <Text>{a.languages.subText1}</Text>
+            <Text>{a.languages.subText2}</Text>
           </Box>
         </Box>
-        <Divider m="1.5em 0" orientation="horizontal" />
-        <Box padding="1em" lineHeight="1.8em">
-          <MediumText>{translate('aboutme').quote.headline}</MediumText>
-          <Box padding="1em">
-            <SmallText>{translate('aboutme').quote.subText1}</SmallText>
-          </Box>
+
+        {/* Quote */}
+        <Box pl={10} mb={8}>
+          <Text fontSize={{ base: 'md', md: 'lg' }} fontWeight="semibold" color="white" mb={6}>
+            {a.quote.headline}
+          </Text>
+          <Text color="whiteAlpha.800" lineHeight="1.8" pl={1}>
+            {a.quote.subText1}
+          </Text>
         </Box>
       </MotionBox>
     </>

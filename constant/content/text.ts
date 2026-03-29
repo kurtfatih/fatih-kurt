@@ -25,15 +25,15 @@ const enContent = {
     },
     header: 'ABOUT ME',
     greetings: {
-      headline: '# Greetings! I am Fatih Kurt 23 y.o 👋',
+      headline: '# Greetings! I am Fatih Kurt 25 y.o 👋',
       subtext1:
         'I am a Full-Stack mobile/web app developer 👨🏻‍ React.js & Node.js & GraphQL Enthusiast. (My personal preference is Typescript mostly ❤️ )',
-      subtext2: '🧰 I have been shaping the apps, professionally, for 5 years:',
-      subtext3: '💻 OS: MacOS / M1 Macbook.',
-      subtext4: '🗒️ Text Editor: VIM + VSCode (with Vim Extension).',
+      subtext2: '🧰 I have been shaping the apps, professionally, for 6 years:',
+      subtext3: '💻 OS: MacOS / Macbook Pro M4',
+      subtext4: '🗒️ Text Editor: Claude Code + Cursor (with Vim Extension)',
     },
     social: {
-      headline: '# My Presence on the World Wide Web',
+      headline: '# Social',
       subLinkText1: 'Youtube',
       subLinkText2: 'Email',
       subLinkText23: 'LinkedIn',
