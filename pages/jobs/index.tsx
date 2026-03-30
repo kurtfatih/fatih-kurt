@@ -94,6 +94,35 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
     router.push(router.pathname + `/${slug}`)
   }
 
+  const skillParam = router.query.skill
+  const skillFilter = React.useMemo(() => {
+    if (!router.isReady) return null
+    const raw = skillParam
+    if (raw === undefined) return null
+    const s = Array.isArray(raw) ? raw[0] : raw
+    try {
+      const decoded = decodeURIComponent(s).trim()
+      return decoded || null
+    } catch {
+      return s.trim() || null
+    }
+  }, [router.isReady, skillParam])
+
+  const filteredItems = React.useMemo(() => {
+    if (!skillFilter) return jobsItems
+    const f = skillFilter.toLowerCase()
+    const matched = jobsItems.filter((j) =>
+      j.tags.some((t) => t.trim().toLowerCase() === f)
+    )
+    return matched.length > 0 ? matched : jobsItems
+  }, [jobsItems, skillFilter])
+
+  const jobsCopy = translate('jobs')
+
+  const clearSkillFilter = () => {
+    router.push({ pathname: router.pathname }, undefined, { shallow: true })
+  }
+
   return (
     <>
       {/* Full-screen glassmorphism overlay over background image */}
@@ -109,11 +138,8 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
         pointerEvents="none"
       />
       <Head>
-        <title>{translate('jobs').head.headTitle}</title>
-        <meta
-          name="description"
-          content={translate('jobs').head.headDescription}
-        />
+        <title>{jobsCopy.head.headTitle}</title>
+        <meta name="description" content={jobsCopy.head.headDescription} />
       </Head>
       <MotionBox
         variants={variants}
@@ -129,28 +155,59 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
         zIndex={1}
         id="jobs-container"
       >
+        {skillFilter && (
+          <Box mb="1.5em" w="full" display="flex" justifyContent="flex-start">
+            <Box
+              as="button"
+              type="button"
+              onClick={clearSkillFilter}
+              border="1px solid"
+              borderColor="whiteAlpha.400"
+              px="5"
+              py="2.5"
+              fontSize="sm"
+              letterSpacing="widest"
+              color="whiteAlpha.900"
+              bg="rgba(255,255,255,0.08)"
+              textTransform="uppercase"
+              fontWeight="medium"
+              whiteSpace="nowrap"
+              transition="all 0.2s"
+              cursor="pointer"
+              _hover={{
+                borderColor: 'whiteAlpha.600',
+                bg: 'whiteAlpha.100',
+                color: 'white',
+              }}
+            >
+              {jobsCopy.showAll}
+            </Box>
+          </Box>
+        )}
         <SimpleGrid
           id="jobs-wrapper"
           columns={{ base: 1, md: 2, lg: 3 }}
           gap="1.5em"
           margin="auto"
         >
-          {jobsItems.map(({ id, slug, tags, description, img, title, sourceUrl, projectUrl }) => {
-            return (
-              <ShowCaseCard
-                onClick={handleShowCaseCardClick}
-                slug={slug}
-                key={id}
-                tags={tags}
-                description={description}
-                title={title}
-                img={img}
-                createdAt="new"
-                sourceUrl={sourceUrl}
-                projectUrl={projectUrl}
-              />
-            )
-          })}
+          {filteredItems.map(
+            ({ id, slug, tags, description, img, title, sourceUrl, projectUrl }) => {
+              return (
+                <ShowCaseCard
+                  onClick={handleShowCaseCardClick}
+                  slug={slug}
+                  key={id}
+                  tags={tags}
+                  description={description}
+                  title={title}
+                  img={img}
+                  createdAt="new"
+                  sourceUrl={sourceUrl}
+                  projectUrl={projectUrl}
+                />
+              )
+            }
+          )}
         </SimpleGrid>
       </MotionBox>
     </>

@@ -66,6 +66,7 @@ const enContent = {
       headTitle: 'Fatih Kurt- Jobs',
       headDescription: 'Fatih Kurt Jobs Page',
     },
+    showAll: 'All',
   },
   jobs_detail: {
     goToSourceButtonText: 'Go to source code',
@@ -141,6 +142,7 @@ const trContent = {
       headTitle: 'Fatih Kurt- Tecrübelerim',
       headDescription: 'Fatih Kurt Tecrübelerim Sayfası',
     },
+    showAll: 'Tümü',
   },
   jobs_detail: {
     goToSourceButtonText: 'Kaynak koda git',

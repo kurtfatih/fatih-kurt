@@ -20,19 +20,43 @@ const pageVariants = {
 // ── Icons ────────────────────────────────────────────────────────────────────
 
 const ArrowLeftIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M19 12H5M12 5l-7 7 7 7" />
   </svg>
 )
 
 const StarIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    stroke="none"
+  >
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 )
 
 const CalendarIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
     <line x1="16" y1="2" x2="16" y2="6" />
     <line x1="8" y1="2" x2="8" y2="6" />
@@ -41,7 +65,16 @@ const CalendarIcon = () => (
 )
 
 const LayersIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <polygon points="12 2 2 7 12 12 22 7 12 2" />
     <polyline points="2 17 12 22 22 17" />
     <polyline points="2 12 12 17 22 12" />
@@ -49,19 +82,46 @@ const LayersIcon = () => (
 )
 
 const CheckIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <polyline points="20 6 9 17 4 12" />
   </svg>
 )
 
 const CodeIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
   </svg>
 )
 
 const ExternalLinkIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     <polyline points="15 3 21 3 21 9" />
     <line x1="10" y1="14" x2="21" y2="3" />
@@ -112,7 +172,6 @@ export const getStaticProps: GetStaticProps = async ({ locale, params }) => {
   `
     const job = await sanityClient.fetch(query)
     if (!job) return { notFound: true }
-    console.log(job)
 
     return { props: { ...job }, revalidate: 30 }
   } catch (e) {
@@ -121,23 +180,63 @@ export const getStaticProps: GetStaticProps = async ({ locale, params }) => {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const jobs = await sanityClient.fetch(`*[_type == "jobs"] | order(_createdAt desc) {"slug":slug.current}`)
-  const pathsEn = jobs.map(({ slug }: { slug: string }) => ({ params: { slug }, locale: 'en' }))
-  const pathsTr = jobs.map(({ slug }: { slug: string }) => ({ params: { slug }, locale: 'tr' }))
+  const jobs = await sanityClient.fetch(
+    `*[_type == "jobs"] | order(_createdAt desc) {"slug":slug.current}`
+  )
+  const pathsEn = jobs.map(({ slug }: { slug: string }) => ({
+    params: { slug },
+    locale: 'en',
+  }))
+  const pathsTr = jobs.map(({ slug }: { slug: string }) => ({
+    params: { slug },
+    locale: 'tr',
+  }))
   return { paths: [...pathsEn, ...pathsTr], fallback: 'blocking' }
 }
 
 // ── Tag colour palette ────────────────────────────────────────────────────────
 
 const TAG_PALETTE = [
-  { bg: 'rgba(167,139,250,0.15)', color: '#c4b5fd', border: 'rgba(167,139,250,0.3)' },
-  { bg: 'rgba(96,165,250,0.15)',  color: '#93c5fd', border: 'rgba(96,165,250,0.3)'  },
-  { bg: 'rgba(52,211,153,0.15)',  color: '#6ee7b7', border: 'rgba(52,211,153,0.3)'  },
-  { bg: 'rgba(251,191,36,0.15)',  color: '#fcd34d', border: 'rgba(251,191,36,0.3)'  },
-  { bg: 'rgba(251,113,133,0.15)', color: '#fda4af', border: 'rgba(251,113,133,0.3)' },
-  { bg: 'rgba(56,189,248,0.15)',  color: '#7dd3fc', border: 'rgba(56,189,248,0.3)'  },
-  { bg: 'rgba(244,114,182,0.15)', color: '#f9a8d4', border: 'rgba(244,114,182,0.3)' },
-  { bg: 'rgba(192,132,252,0.15)', color: '#d8b4fe', border: 'rgba(192,132,252,0.3)' },
+  {
+    bg: 'rgba(167,139,250,0.15)',
+    color: '#c4b5fd',
+    border: 'rgba(167,139,250,0.3)',
+  },
+  {
+    bg: 'rgba(96,165,250,0.15)',
+    color: '#93c5fd',
+    border: 'rgba(96,165,250,0.3)',
+  },
+  {
+    bg: 'rgba(52,211,153,0.15)',
+    color: '#6ee7b7',
+    border: 'rgba(52,211,153,0.3)',
+  },
+  {
+    bg: 'rgba(251,191,36,0.15)',
+    color: '#fcd34d',
+    border: 'rgba(251,191,36,0.3)',
+  },
+  {
+    bg: 'rgba(251,113,133,0.15)',
+    color: '#fda4af',
+    border: 'rgba(251,113,133,0.3)',
+  },
+  {
+    bg: 'rgba(56,189,248,0.15)',
+    color: '#7dd3fc',
+    border: 'rgba(56,189,248,0.3)',
+  },
+  {
+    bg: 'rgba(244,114,182,0.15)',
+    color: '#f9a8d4',
+    border: 'rgba(244,114,182,0.3)',
+  },
+  {
+    bg: 'rgba(192,132,252,0.15)',
+    color: '#d8b4fe',
+    border: 'rgba(192,132,252,0.3)',
+  },
 ]
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -157,11 +256,16 @@ const JobDetail: NextPage<JobDetailProps> = ({
   const router = useRouter()
   const translate = useTranslate(router.locale)
 
-  const allImages = [mainImage, ...(imageCollection?.map(({ asset }) => asset.url) ?? [])]
+  const allImages = [
+    mainImage,
+    ...(imageCollection?.map(({ asset }) => asset.url) ?? []),
+  ]
   const [activeIndex, setActiveIndex] = useState(0)
 
   const highlightsRaw =
-    router.locale?.toLowerCase() === 'tr' ? keyHighlights?.tr : keyHighlights?.en
+    router.locale?.toLowerCase() === 'tr'
+      ? keyHighlights?.tr
+      : keyHighlights?.en
   const highlights = (highlightsRaw ?? []).map((s) => s.trim()).filter(Boolean)
 
   return (
@@ -170,7 +274,10 @@ const JobDetail: NextPage<JobDetailProps> = ({
       <Box
         position="fixed"
         inset="0"
-        sx={{ backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}
+        sx={{
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+        }}
         background="rgba(0,0,0,0.25)"
         zIndex={-1}
         pointerEvents="none"
@@ -195,7 +302,6 @@ const JobDetail: NextPage<JobDetailProps> = ({
       >
         {/* Max-width centred container */}
         <Box maxW="1400px" mx="auto">
-
           {/* ── Back button ── */}
           <Box
             as="button"
@@ -210,7 +316,12 @@ const JobDetail: NextPage<JobDetailProps> = ({
             fontSize="14px"
             fontWeight="500"
             color="whiteAlpha.800"
-            sx={{ ...glassCard, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', cursor: 'pointer' }}
+            sx={{
+              ...glassCard,
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              cursor: 'pointer',
+            }}
             transition="all 0.2s"
             _hover={{ color: 'white', background: 'rgba(255,255,255,0.12)' }}
           >
@@ -224,10 +335,8 @@ const JobDetail: NextPage<JobDetailProps> = ({
             flexDir={{ base: 'column', lg: 'row' }}
             alignItems="flex-start"
           >
-
             {/* ── LEFT: Image gallery ── */}
             <Box w={{ base: '100%', lg: '55%' }} flexShrink={0}>
-
               {/* Hero image */}
               <Box
                 position="relative"
@@ -268,7 +377,11 @@ const JobDetail: NextPage<JobDetailProps> = ({
                   fontSize="12px"
                   fontWeight="600"
                   color="white"
-                  sx={{ ...glassCard, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+                  sx={{
+                    ...glassCard,
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                  }}
                 >
                   {activeIndex + 1} / {allImages.length}
                 </Box>
@@ -287,12 +400,22 @@ const JobDetail: NextPage<JobDetailProps> = ({
                     overflow="hidden"
                     cursor="pointer"
                     background="rgba(0,0,0,0.45)"
-                    border={i === activeIndex ? '2px solid rgba(255,255,255,0.7)' : '1px solid rgba(255,255,255,0.13)'}
+                    border={
+                      i === activeIndex
+                        ? '2px solid rgba(255,255,255,0.7)'
+                        : '1px solid rgba(255,255,255,0.13)'
+                    }
                     transform={i === activeIndex ? 'scale(1.04)' : 'scale(1)'}
                     transition="all 0.2s"
                     onClick={() => setActiveIndex(i)}
-                    _hover={{ transform: 'scale(1.06)', border: '1px solid rgba(255,255,255,0.4)' }}
-                    sx={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+                    _hover={{
+                      transform: 'scale(1.06)',
+                      border: '1px solid rgba(255,255,255,0.4)',
+                    }}
+                    sx={{
+                      backdropFilter: 'blur(8px)',
+                      WebkitBackdropFilter: 'blur(8px)',
+                    }}
                   >
                     <Image
                       src={src}
@@ -308,7 +431,6 @@ const JobDetail: NextPage<JobDetailProps> = ({
 
             {/* ── RIGHT: Info cards ── */}
             <Flex flex="1" flexDir="column" gap="1em" minW="0">
-
               {/* Title card */}
               <Box sx={glassCard} padding="1.5em">
                 {/* Featured badge */}
@@ -354,11 +476,21 @@ const JobDetail: NextPage<JobDetailProps> = ({
 
                 {/* Metadata */}
                 <Flex gap="1.5em" flexWrap="wrap">
-                  <Flex alignItems="center" gap="6px" fontSize="13px" color="whiteAlpha.600">
+                  <Flex
+                    alignItems="center"
+                    gap="6px"
+                    fontSize="13px"
+                    color="whiteAlpha.600"
+                  >
                     <CalendarIcon />
                     {new Date(_createdAt).toLocaleDateString(router.locale)}
                   </Flex>
-                  <Flex alignItems="center" gap="6px" fontSize="13px" color="whiteAlpha.600">
+                  <Flex
+                    alignItems="center"
+                    gap="6px"
+                    fontSize="13px"
+                    color="whiteAlpha.600"
+                  >
                     <LayersIcon />
                     Project
                   </Flex>
@@ -439,7 +571,11 @@ const JobDetail: NextPage<JobDetailProps> = ({
                         >
                           <CheckIcon />
                         </Box>
-                        <Box fontSize="14px" color="whiteAlpha.700" lineHeight="1.6">
+                        <Box
+                          fontSize="14px"
+                          color="whiteAlpha.700"
+                          lineHeight="1.6"
+                        >
                           {point}
                         </Box>
                       </Flex>
@@ -447,7 +583,6 @@ const JobDetail: NextPage<JobDetailProps> = ({
                   </Flex>
                 </Box>
               )}
-
             </Flex>
           </Flex>
 
@@ -494,10 +629,19 @@ const JobDetail: NextPage<JobDetailProps> = ({
                       _hover={{ background: 'rgba(30,30,50,0.85)' }}
                       transition="all 0.2s"
                     >
-                      <Box color="blue.300" fontWeight="600" display="flex" alignItems="center">
+                      <Box
+                        color="blue.300"
+                        fontWeight="600"
+                        display="flex"
+                        alignItems="center"
+                      >
                         <ExternalLinkIcon />
                       </Box>
-                      <Box fontSize="xs" color="whiteAlpha.900" fontWeight="500">
+                      <Box
+                        fontSize="xs"
+                        color="whiteAlpha.900"
+                        fontWeight="500"
+                      >
                         {translate('jobs_detail').goToProjectButtonText}
                       </Box>
                     </Flex>
@@ -535,7 +679,6 @@ const JobDetail: NextPage<JobDetailProps> = ({
               </Flex>
             </Flex>
           </Box>
-
         </Box>
       </MotionBox>
     </>
