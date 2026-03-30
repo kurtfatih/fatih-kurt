@@ -81,6 +81,11 @@ const glassCard = {
 
 // ── Data fetching ─────────────────────────────────────────────────────────────
 
+interface KeyHighlightsData {
+  en?: string[] | null
+  tr?: string[] | null
+}
+
 interface JobDetailProps {
   _createdAt: string
   _id: string
@@ -92,6 +97,7 @@ interface JobDetailProps {
   title: string
   projectUrl: string
   sourceUrl: string
+  keyHighlights?: KeyHighlightsData | null
 }
 
 export const getStaticProps: GetStaticProps = async ({ locale, params }) => {
@@ -102,10 +108,12 @@ export const getStaticProps: GetStaticProps = async ({ locale, params }) => {
       ? 'content.description.tr_long'
       : 'content.description.en_long'
     const query = `
-    *[_type == "jobs" && slug.current == "${params?.slug}"][0] {_createdAt,_id,"title":${title},"description":${description},"slug":slug.current,"mainImage":image.asset->url,"imageCollection":image_collection[]{asset->{url}},"tags":content.tags,"projectUrl":project_url,"sourceUrl":source_url}
+    *[_type == "jobs" && slug.current == "${params?.slug}"][0] {_createdAt,_id,"title":${title},"description":${description},"slug":slug.current,"mainImage":image.asset->url,"imageCollection":image_collection[]{asset->{url}},"tags":content.tags,"projectUrl":project_url,"sourceUrl":source_url,"keyHighlights":keyHighlights}
   `
     const job = await sanityClient.fetch(query)
     if (!job) return { notFound: true }
+    console.log(job)
+
     return { props: { ...job }, revalidate: 30 }
   } catch (e) {
     return { notFound: true }
@@ -139,6 +147,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
   _id,
   description,
   imageCollection,
+  keyHighlights,
   mainImage,
   projectUrl,
   tags,
@@ -151,12 +160,9 @@ const JobDetail: NextPage<JobDetailProps> = ({
   const allImages = [mainImage, ...(imageCollection?.map(({ asset }) => asset.url) ?? [])]
   const [activeIndex, setActiveIndex] = useState(0)
 
-  // Derive highlights from description sentences
-  const highlights = (description ?? '')
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 10)
-    .slice(0, 4)
+  const highlightsRaw =
+    router.locale?.toLowerCase() === 'tr' ? keyHighlights?.tr : keyHighlights?.en
+  const highlights = (highlightsRaw ?? []).map((s) => s.trim()).filter(Boolean)
 
   return (
     <>
@@ -230,6 +236,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                 overflow="hidden"
                 border="1px solid rgba(255,255,255,0.13)"
                 boxShadow="0 8px 32px rgba(0,0,0,0.3)"
+                background="rgba(0,0,0,0.5)"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -244,8 +251,8 @@ const JobDetail: NextPage<JobDetailProps> = ({
                       src={allImages[activeIndex]}
                       alt="project-image"
                       layout="fill"
-                      objectFit="cover"
-                      objectPosition="top"
+                      objectFit="contain"
+                      objectPosition="center"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -268,17 +275,18 @@ const JobDetail: NextPage<JobDetailProps> = ({
               </Box>
 
               {/* Thumbnails */}
-              <Flex mt="0.75em" gap="0.6em">
+              <Flex mt="0.75em" gap="0.6em" alignItems="stretch">
                 {allImages.map((src, i) => (
                   <Box
                     key={i}
                     flex="1"
                     minW="0"
-                    h={{ base: '64px', md: '80px' }}
+                    h={{ base: '92px', sm: '100px', md: '118px' }}
                     position="relative"
                     borderRadius="xl"
                     overflow="hidden"
                     cursor="pointer"
+                    background="rgba(0,0,0,0.45)"
                     border={i === activeIndex ? '2px solid rgba(255,255,255,0.7)' : '1px solid rgba(255,255,255,0.13)'}
                     transform={i === activeIndex ? 'scale(1.04)' : 'scale(1)'}
                     transition="all 0.2s"
@@ -290,8 +298,8 @@ const JobDetail: NextPage<JobDetailProps> = ({
                       src={src}
                       alt={`thumb-${i}`}
                       layout="fill"
-                      objectFit="cover"
-                      objectPosition="top"
+                      objectFit="contain"
+                      objectPosition="center top"
                     />
                   </Box>
                 ))}
@@ -471,26 +479,28 @@ const JobDetail: NextPage<JobDetailProps> = ({
                     href={projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    display="inline-flex"
-                    alignItems="center"
-                    gap="7px"
-                    px="20px"
-                    py="10px"
-                    borderRadius="xl"
-                    fontSize="14px"
-                    fontWeight="600"
-                    color="white"
-                    background="rgba(99,102,241,0.8)"
-                    border="1px solid rgba(139,92,246,0.5)"
-                    transition="all 0.2s"
-                    _hover={{
-                      transform: 'scale(1.04)',
-                      background: 'rgba(99,102,241,1)',
-                      boxShadow: '0 0 20px rgba(99,102,241,0.5)',
-                    }}
+                    className="animated-border-wrap"
+                    display="inline-block"
                   >
-                    <ExternalLinkIcon />
-                    {translate('jobs_detail').goToProjectButtonText}
+                    <Flex
+                      className="animated-border-inner"
+                      px={4}
+                      py={2}
+                      background="rgba(10,10,20,0.75)"
+                      backdropFilter="blur(10px)"
+                      alignItems="center"
+                      gap={2}
+                      cursor="pointer"
+                      _hover={{ background: 'rgba(30,30,50,0.85)' }}
+                      transition="all 0.2s"
+                    >
+                      <Box color="blue.300" fontWeight="600" display="flex" alignItems="center">
+                        <ExternalLinkIcon />
+                      </Box>
+                      <Box fontSize="xs" color="whiteAlpha.900" fontWeight="500">
+                        {translate('jobs_detail').goToProjectButtonText}
+                      </Box>
+                    </Flex>
                   </Box>
                 )}
                 {sourceUrl && (
