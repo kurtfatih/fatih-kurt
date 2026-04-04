@@ -10,19 +10,11 @@ export const chakraConfig = {
         },
       },
       body: {
-        position: 'relative',
-        backgroundImage: `url(/bg.jpeg)`,
+        backgroundColor: '#000000',
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.76), rgba(0,0,0,0.76)), url(/bg.jpeg)`,
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
         backgroundSize: 'cover',
-      },
-      'body::after': {
-        content: '""',
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(0,0,0,0.76)',
-        pointerEvents: 'none',
-        zIndex: 0,
       },
       'body > *': {
         position: 'relative',

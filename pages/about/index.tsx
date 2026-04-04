@@ -24,7 +24,10 @@ const About: NextPage = () => {
       {/* Full-screen glassmorphism overlay over background image */}
       <Box
         position="fixed"
-        inset="0"
+        top="-50px"
+        left="-50px"
+        right="-50px"
+        bottom="-50px"
         sx={{
           backdropFilter: 'blur(18px)',
           WebkitBackdropFilter: 'blur(18px)',
