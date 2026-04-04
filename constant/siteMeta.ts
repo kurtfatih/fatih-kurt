@@ -25,8 +25,23 @@ const tr = {
   ogLocale: 'tr_TR',
 } as const
 
-export function getSiteMetaStrings(locale: string | undefined) {
+export function getSiteMetaStrings(locale: SiteMetaLocale) {
   return locale === 'tr' ? tr : en
+}
+
+/**
+ * Prefer the URL path: on `/tr` and `/tr/...`, `router.locale` is sometimes missing (e.g. index /
+ * certain crawlers), which incorrectly produced English meta. Path prefix is the source of truth.
+ */
+export function resolveSiteMetaLocale(
+  asPath: string,
+  routerLocale: string | undefined
+): SiteMetaLocale {
+  const pathOnly = asPath.split('?')[0].split('#')[0] || '/'
+  const p = pathOnly.replace(/\/$/, '') || '/'
+  if (p === '/tr' || p.startsWith('/tr/')) return 'tr'
+  if (routerLocale === 'tr') return 'tr'
+  return 'en'
 }
 
 /**

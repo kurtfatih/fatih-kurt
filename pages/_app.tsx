@@ -17,7 +17,7 @@ import {
   getCanonicalPageUrl,
   getPathWithoutLocale,
   getSiteMetaStrings,
-  SiteMetaLocale,
+  resolveSiteMetaLocale,
 } from '../constant/siteMeta'
 
 const theme = extendTheme({
@@ -25,8 +25,11 @@ const theme = extendTheme({
 })
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()
-  const locale = (router.locale ?? 'en') as SiteMetaLocale
-  const meta = useMemo(() => getSiteMetaStrings(router.locale), [router.locale])
+  const locale = useMemo(
+    () => resolveSiteMetaLocale(router.asPath, router.locale),
+    [router.asPath, router.locale]
+  )
+  const meta = useMemo(() => getSiteMetaStrings(locale), [locale])
   const pathWithoutLocale = useMemo(
     () => getPathWithoutLocale(router.asPath, locale),
     [router.asPath, locale]

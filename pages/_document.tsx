@@ -1,16 +1,19 @@
 import Document, { Html, Head, Main, NextScript, DocumentContext } from 'next/document'
+import { resolveSiteMetaLocale } from '../constant/siteMeta'
 import { GA_TRACKING_ID } from '../lib/google/gtag'
 
-type Props = { locale?: string }
+type Props = { siteMetaLocale: ReturnType<typeof resolveSiteMetaLocale> }
 
 export default class MyDocument extends Document<Props> {
   static async getInitialProps(ctx: DocumentContext) {
     const initialProps = await Document.getInitialProps(ctx)
-    return { ...initialProps, locale: ctx.locale }
+    const pathForLocale = ctx.asPath ?? ctx.pathname ?? '/'
+    const siteMetaLocale = resolveSiteMetaLocale(pathForLocale, ctx.locale)
+    return { ...initialProps, siteMetaLocale }
   }
 
   render() {
-    const lang = this.props.locale === 'tr' ? 'tr' : 'en'
+    const lang = this.props.siteMetaLocale === 'tr' ? 'tr' : 'en'
     return (
       <Html lang={lang}>
         <Head />
