@@ -5,8 +5,6 @@ import { GetStaticProps, NextPage } from 'next/types'
 import * as React from 'react'
 import { useTranslate } from '../../hooks/useTranslate'
 import { motion } from 'framer-motion'
-import Head from 'next/head'
-
 const MotionBox = motion(Box)
 
 const variants = {
@@ -131,13 +129,6 @@ const Skills: NextPage<SkillsPropsI> = ({ backend, frontend, languages }) => {
         zIndex={-1}
         pointerEvents="none"
       />
-      <Head>
-        <title>{translate('skills').head.headTitle}</title>
-        <meta
-          name="description"
-          content={translate('skills').head.headDescription}
-        />
-      </Head>
       <MotionBox
         variants={variants}
         initial="hidden"

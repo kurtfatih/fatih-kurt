@@ -6,7 +6,6 @@ import sanityClient from '../../client'
 import { Box, Flex } from '@chakra-ui/react'
 import { useRouter } from 'next/router'
 import { useTranslate } from '../../hooks/useTranslate'
-import Head from 'next/head'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const MotionBox = motion(Box)
@@ -284,11 +283,6 @@ const JobDetail: NextPage<JobDetailProps> = ({
         zIndex={-1}
         pointerEvents="none"
       />
-
-      <Head>
-        <title>{`${translate('jobs').head.headTitle} / ${title}`}</title>
-        <meta name="description" content={description} />
-      </Head>
 
       <MotionBox
         variants={pageVariants}

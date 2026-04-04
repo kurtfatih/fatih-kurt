@@ -1,6 +1,5 @@
 import { Box, Flex, Text, Link as ChakraLink } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
-import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { NextPage } from 'next/types'
@@ -36,11 +35,6 @@ const About: NextPage = () => {
         zIndex={-1}
         pointerEvents="none"
       />
-      <Head>
-        <title>{a.head.headTitle}</title>
-        <meta name="description" content={a.head.headDescription} />
-      </Head>
-
       <MotionBox
         variants={variants}
         initial="hidden"

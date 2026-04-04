@@ -10,6 +10,14 @@ import { Section } from '../components/Section'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 import * as gtag from '../lib/google/gtag'
+import {
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL,
+  OG_LOGO_URL,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from '../constant/siteMeta'
 
 const theme = extendTheme({
   ...chakraConfig,
@@ -31,40 +39,29 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <ChakraProvider theme={theme}>
       <Head>
+        <title>{SITE_TITLE}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#000000" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://fatih-kurt.com" />
-        <meta
-          property="og:title"
-          content="Fatih Kurt | Full Stack Developer for Web, Mobile &amp; APIs"
-        />
-        <meta
-          property="og:description"
-          content="6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com."
-        />
-        <meta property="og:image" content="https://fatih-kurt.com/og.jpeg" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:site_name" content="fatih-kurt.com" />
+        <meta property="og:title" content={SITE_TITLE} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:image" content={OG_IMAGE_URL} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="Fatih Kurt — Full Stack App Developer. Visit fatih-kurt.com to book a free intro call."
-        />
-        <meta property="og:logo" content="https://fatih-kurt.com/favicon.ico" />
+        <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+        <meta property="og:logo" content={OG_LOGO_URL} />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Fatih Kurt | Full Stack Developer for Web, Mobile &amp; APIs"
-        />
-        <meta
-          name="twitter:description"
-          content="6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com."
-        />
-        <meta name="twitter:image" content="https://fatih-kurt.com/og.jpeg" />
+        <meta name="twitter:title" content={SITE_TITLE} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:image" content={OG_IMAGE_URL} />
       </Head>
       <Fonts />
       <Layout>

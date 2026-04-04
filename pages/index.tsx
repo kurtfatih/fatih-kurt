@@ -35,8 +35,6 @@ const Home: NextPage = () => {
   return (
     <>
       <Head>
-        <title>{t('home').head.headTitle}</title>
-        <meta name="description" content={t('home').head.headDescription} />
         <meta name="keywords" content={t('home').heroHeadline} />
         <meta name="author" content="Fatih Kurt" />
       </Head>

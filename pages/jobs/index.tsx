@@ -4,7 +4,6 @@ import { ShowCaseCard } from '../../components/ShowCaseCard'
 import { Box, SimpleGrid } from '@chakra-ui/react'
 import { GetStaticProps, NextPage } from 'next'
 import { useRouter } from 'next/router'
-import Head from 'next/head'
 import { useTranslate } from '../../hooks/useTranslate'
 import { motion } from 'framer-motion'
 
@@ -140,10 +139,6 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
         zIndex={-1}
         pointerEvents="none"
       />
-      <Head>
-        <title>{jobsCopy.head.headTitle}</title>
-        <meta name="description" content={jobsCopy.head.headDescription} />
-      </Head>
       <MotionBox
         variants={variants}
         initial="hidden"
