@@ -35,6 +35,18 @@ function MyApp({ Component, pageProps }: AppProps) {
         <meta name="theme-color" content="#000000" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Fatih Kurt - Full Stack App Developer" />
+        <meta property="og:description" content="Full Stack App Developer with 6+ years of experience." />
+        <meta property="og:image" content="/og.jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Fatih Kurt - Full Stack App Developer" />
+        <meta name="twitter:description" content="Full Stack App Developer with 6+ years of experience." />
+        <meta name="twitter:image" content="/og.jpeg" />
       </Head>
       <Fonts />
       <Layout>
