@@ -347,7 +347,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                 boxShadow="0 8px 32px rgba(0,0,0,0.3)"
                 background="rgba(0,0,0,0.5)"
               >
-                <AnimatePresence mode="wait">
+                <AnimatePresence exitBeforeEnter>
                   <motion.div
                     key={activeIndex}
                     initial={{ opacity: 0 }}
