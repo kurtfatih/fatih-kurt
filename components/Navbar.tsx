@@ -8,7 +8,6 @@ import {
   DrawerBody,
   DrawerCloseButton,
   DrawerContent,
-  DrawerFooter,
   DrawerHeader,
   DrawerOverlay,
   Flex,
@@ -22,8 +21,6 @@ import * as React from 'react'
 import { useTheme } from '@chakra-ui/react'
 import { FocusableElement } from '@chakra-ui/theme-tools/node_modules/@chakra-ui/utils'
 
-import GitHubLogo from '../public/githubLogo.png'
-import LinkedInLogo from '../public/linkedin.svg'
 import { useTranslate } from '../hooks/useTranslate'
 import HamburgerIcon from '../public/hamburger.svg'
 import { MediumText, SmallText } from './Typography'
@@ -42,11 +39,23 @@ export const NavBar: React.FC = () => {
         <Box
           onClick={onOpen}
           cursor="pointer"
-          minHeight="48px"
+          minH="44px"
+          minW="44px"
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
           id="hamburger_menu_container"
         >
-          <Flex id="hamburger_menu_icon">
-            {!isOpen && <Image src={HamburgerIcon} alt="hamburger_menu_icon" />}
+          <Flex id="hamburger_menu_icon" alignItems="center" justifyContent="center">
+            {!isOpen && (
+              <Image
+                src={HamburgerIcon}
+                alt="hamburger_menu_icon"
+                width={28}
+                height={28}
+                layout="fixed"
+              />
+            )}
             <Drawer
               isOpen={isOpen}
               placement="right"
@@ -60,52 +69,6 @@ export const NavBar: React.FC = () => {
                 <DrawerBody overflow="hidden">
                   <NavBarItemWrapper isSideBar />
                 </DrawerBody>
-                <DrawerFooter>
-                  <Flex id="social-right" w="100%" justifyContent="flex-end">
-                    <Link href="https://github.com/kurtfatih" passHref>
-                      <a target="_blank">
-                        <Box
-                          cursor="pointer"
-                          margin="5px"
-                          _hover={{
-                            transform: 'scale(1.2)',
-                          }}
-                        >
-                          <Image
-                            src={GitHubLogo}
-                            width={'50px'}
-                            height={'50px'}
-                            layout="fixed"
-                            alt="github-logo"
-                          />
-                        </Box>
-                      </a>
-                    </Link>
-                    <Link
-                      href="https://www.linkedin.com/in/fatih-kurt387/"
-                      passHref
-                    >
-                      <a target="_blank">
-                        <Box
-                          cursor="pointer"
-                          margin="5px"
-                          _hover={{
-                            transform: 'scale(1.2)',
-                          }}
-                          borderRadius="50px"
-                        >
-                          <Image
-                            src={LinkedInLogo}
-                            alt="linked-in-logo"
-                            width="52px"
-                            height="52px"
-                            layout="fixed"
-                          />
-                        </Box>
-                      </a>
-                    </Link>
-                  </Flex>
-                </DrawerFooter>
               </DrawerContent>
             </Drawer>
           </Flex>
@@ -151,6 +114,48 @@ const NavBarItemWrapper: React.FC<{
     }
   }
   const langValue = router.locale?.toLowerCase() === 'tr' ? 'tr' : 'en'
+
+  /** Matches glass cards used across the site (e.g. jobs detail `glassCard`). */
+  const languageSelectStyles = {
+    variant: 'unstyled' as const,
+    size: isSideBar ? ('md' as const) : ('sm' as const),
+    w: 'auto',
+    bg: 'rgba(255,255,255,0.07)',
+    borderWidth: '1px',
+    borderStyle: 'solid' as const,
+    borderColor: 'rgba(255,255,255,0.13)',
+    borderRadius: 'full',
+    boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+    backdropFilter: 'blur(14px)',
+    color: 'white',
+    fontWeight: 700,
+    cursor: 'pointer',
+    iconSize: isSideBar ? '1.25rem' : '1rem',
+    fontSize: isSideBar ? '1.25rem' : undefined,
+    sx: {
+      WebkitBackdropFilter: 'blur(14px)',
+      pl: isSideBar ? '16px' : '12px',
+      pe: isSideBar ? '32px' : '26px',
+      minH: isSideBar ? '46px' : '36px',
+      h: isSideBar ? '46px' : '36px',
+      lineHeight: isSideBar ? '44px' : '34px',
+      py: 0,
+      textAlign: 'center',
+      '> option, > optgroup': {
+        backgroundColor: '#1a1a28',
+        color: 'white',
+      },
+    },
+    _hover: {
+      bg: 'rgba(255,255,255,0.11)',
+      borderColor: 'rgba(255,255,255,0.22)',
+    },
+    _focus: {
+      boxShadow:
+        '0 0 0 1px rgba(255,255,255,0.35), 0 8px 32px rgba(0,0,0,0.25)',
+      borderColor: 'rgba(255,255,255,0.35)',
+    },
+  }
 
   return (
     <UnorderedList
@@ -214,12 +219,11 @@ const NavBarItemWrapper: React.FC<{
           onChange={(e) => {
             selectLangValue(e.target.value)
           }}
-          bgColor="white"
-          variant="flashed"
+          {...languageSelectStyles}
           value={langValue}
         >
-          <option value="en">EN</option>
-          <option value="tr">TR</option>
+          <option value="en">🇬🇧</option>
+          <option value="tr">🇹🇷</option>
         </Select>
       </Flex>
     </UnorderedList>

@@ -326,7 +326,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
             _hover={{ color: 'white', background: 'rgba(255,255,255,0.12)' }}
           >
             <ArrowLeftIcon />
-            Back
+            {translate('jobs_detail').backButton}
           </Box>
 
           {/* ── Two-column grid ── */}
@@ -451,7 +451,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                   border="1px solid rgba(251,191,36,0.3)"
                 >
                   <StarIcon />
-                  Featured Project
+                  {translate('jobs_detail').featuredBadge}
                 </Flex>
 
                 <Box
@@ -492,7 +492,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                     color="whiteAlpha.600"
                   >
                     <LayersIcon />
-                    Project
+                    {translate('jobs_detail').projectLabel}
                   </Flex>
                 </Flex>
               </Box>
@@ -509,7 +509,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                     color="whiteAlpha.500"
                     mb="1em"
                   >
-                    Tech Stack
+                    {translate('jobs_detail').techStack}
                   </Box>
                   <Flex flexWrap="wrap" gap="8px">
                     {tags.map((tag, index) => {
@@ -551,7 +551,7 @@ const JobDetail: NextPage<JobDetailProps> = ({
                     color="whiteAlpha.500"
                     mb="1em"
                   >
-                    Key Highlights
+                    {translate('jobs_detail').keyHighlights}
                   </Box>
                   <Flex flexDir="column" gap="10px">
                     {highlights.map((point, i) => (
@@ -600,10 +600,10 @@ const JobDetail: NextPage<JobDetailProps> = ({
             >
               <Box>
                 <Box fontSize="15px" fontWeight="600" color="white" mb="2px">
-                  Interested in this project?
+                  {translate('jobs_detail').interestedTitle}
                 </Box>
                 <Box fontSize="13px" color="whiteAlpha.500">
-                  Check out the live demo or explore the source code.
+                  {translate('jobs_detail').interestedSubtitle}
                 </Box>
               </Box>
 

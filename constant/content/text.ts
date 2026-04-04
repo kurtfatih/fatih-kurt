@@ -58,7 +58,7 @@ const enContent = {
       headTitle: 'Fatih Kurt- Skills',
       headDescription: 'Fatih Kurt- Skills Page',
     },
-    header: 'Skills',
+    header: 'My Skills',
     subHeadline1: 'Languages',
   },
   jobs: {
@@ -72,6 +72,13 @@ const enContent = {
     goToSourceButtonText: 'Go to source code',
     goToProjectButtonText: 'Go to project website',
     createdAtText: 'Created At',
+    backButton: 'Back',
+    featuredBadge: 'Featured Project',
+    projectLabel: 'Project',
+    techStack: 'Tech Stack',
+    keyHighlights: 'Key Highlights',
+    interestedTitle: 'Interested in this project?',
+    interestedSubtitle: 'Check out the live demo or explore the source code.',
   },
 }
 
@@ -89,8 +96,8 @@ const trContent = {
     },
     heroHeadline: 'MERHABA BEN FATİH',
     heroSubText: 'VE BEN BİR OTODİDAKTIRIM',
-    heroSubTitle: 'Full Stack Developer & Mobile Specialist',
-    heroButtonText: "Benim CV'im 🔎",
+    heroSubTitle: 'Full Stack Uygulama Geliştirici',
+    heroButtonText: 'CV 🔎',
     heroBadge1: '+6 Yıl Deneyim',
     heroBadge2: 'Upwork Top Rated Plus',
     heroBadge2Sub: '%100 İş Başarısı',
@@ -105,12 +112,12 @@ const trContent = {
     },
     header: 'HAKKIMDA',
     greetings: {
-      headline: '# Merhaba! Ben Fatih Kurt 23 yaşındayım 👋',
+      headline: '# Merhaba! Ben Fatih Kurt 25 yaşındayım 👋',
       subtext1:
         "Full-Stack olarak mobile/web uygulama geliştiricisiyim 👨🏻‍ React.js & Node.js & GraphQL meraklısıyım (kişisel tercihim Typescript'dir ❤️ ).",
-      subtext2: '🧰 5 yıldır uygulamalara profesyonel olarak şekil veriyorum.',
-      subtext3: '💻 İşletim Sistemi: MacOS / M1 Macbook.',
-      subtext4: '🗒️ IDE: VIM + VSCode (with Vim Extension).',
+      subtext2: '🧰 6 yıldır uygulamalara profesyonel olarak şekil veriyorum.',
+      subtext3: '💻 İşletim Sistemi: MacOS / Macbook Pro M4.',
+      subtext4: '🗒️ IDE: Claude Code + Cursor (Vim Extension).',
     },
     social: {
       headline: '# Sosyal Medya',
@@ -124,9 +131,9 @@ const trContent = {
       subText2: 'İngilizce (akıcı konuşma)',
     },
     quote: {
-      headline: '# Otodidakterın Anlamı Ne?',
+      headline: '# Otodidaktırın Anlamı Ne?',
       subText1:
-        'Otodidakterı kısaca kendi başına öğrenmeye bağımlı olan kişi olarak tanımlıyorum.',
+        'Otodidaktırı kısaca kendi başına öğrenmeye bağımlı olan kişi olarak tanımlıyorum.',
     },
   },
   skills: {
@@ -134,7 +141,7 @@ const trContent = {
       headTitle: 'Fatih Kurt- Skills',
       headDescription: 'Fatih Kurt- Skills Page',
     },
-    header: 'Beceriler',
+    header: 'Becerilerim',
     subHeadline1: 'Diller',
   },
   jobs: {
@@ -148,6 +155,13 @@ const trContent = {
     goToSourceButtonText: 'Kaynak koda git',
     goToProjectButtonText: 'Proje sayfasına git',
     createdAtText: 'Oluşturuldu',
+    backButton: 'Geri',
+    featuredBadge: 'Öne Çıkan Proje',
+    projectLabel: 'Proje',
+    techStack: 'Teknolojiler',
+    keyHighlights: 'Öne Çıkanlar',
+    interestedTitle: 'Bu projeyle ilgileniyor musunuz?',
+    interestedSubtitle: 'Canlı demoyu inceleyin veya kaynak kodu keşfedin.',
   },
 }
 export { enContent, trContent }

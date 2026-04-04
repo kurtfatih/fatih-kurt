@@ -108,10 +108,13 @@ const About: NextPage = () => {
         </Box>
 
         {/* Quote */}
-        <Box pl={10} mb={8}>
-          <Text fontSize={{ base: 'md', md: 'lg' }} fontWeight="semibold" color="white" mb={6}>
-            {a.quote.headline}
-          </Text>
+        <Box mb={8}>
+          <Flex alignItems="center" gap={3} mb={6}>
+            <Text fontSize="2xl">💬</Text>
+            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white" lineHeight="1.4">
+              {a.quote.headline}
+            </Text>
+          </Flex>
           <Text color="whiteAlpha.800" lineHeight="1.8" pl={1}>
             {a.quote.subText1}
           </Text>

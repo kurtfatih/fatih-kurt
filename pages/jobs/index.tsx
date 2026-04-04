@@ -147,8 +147,7 @@ const Jobs: NextPage<PostsProps> = ({ posts }) => {
         animate="enter"
         exit="exit"
         transition={{ duration: 0.3 }}
-        h="100%"
-        overflowY="auto"
+        minH="100%"
         padding={{ base: '2em 1.5em', md: '3em' }}
         background="transparent"
         position="relative"

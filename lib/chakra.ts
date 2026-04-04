@@ -10,12 +10,23 @@ export const chakraConfig = {
         },
       },
       body: {
-        backgroundColor: 'rgba(0,0,0,0.76)',
+        position: 'relative',
         backgroundImage: `url(/bg.jpeg)`,
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
         backgroundSize: 'cover',
-        backgroundBlendMode: 'multiply',
+      },
+      'body::after': {
+        content: '""',
+        position: 'fixed',
+        inset: 0,
+        backgroundColor: 'rgba(0,0,0,0.76)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      },
+      'body > *': {
+        position: 'relative',
+        zIndex: 1,
       },
       'html, body': {
         scrollbarWidth: 'none',

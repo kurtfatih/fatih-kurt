@@ -88,7 +88,11 @@ const SkillTag: React.FC<{ name: string }> = ({ name }) => {
       whiteSpace="nowrap"
       transition="all 0.2s"
       cursor="pointer"
-      _hover={{ borderColor: 'whiteAlpha.600', bg: 'whiteAlpha.100', color: 'white' }}
+      _hover={{
+        borderColor: 'whiteAlpha.600',
+        bg: 'whiteAlpha.100',
+        color: 'white',
+      }}
     >
       {name}
     </Box>
@@ -160,7 +164,7 @@ const Skills: NextPage<SkillsPropsI> = ({ backend, frontend, languages }) => {
               letterSpacing="widest"
               textTransform="uppercase"
             >
-              My Skills
+              {translate('skills').header}
             </Text>
           </Box>
         </Flex>
