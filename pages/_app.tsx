@@ -38,15 +38,32 @@ function MyApp({ Component, pageProps }: AppProps) {
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://fatih-kurt.com" />
-        <meta property="og:title" content="Fatih Kurt - Full Stack App Developer" />
-        <meta property="og:description" content="Full Stack App Developer with 6+ years of experience." />
+        <meta
+          property="og:title"
+          content="Fatih Kurt | Full Stack Developer for Web, Mobile &amp; APIs"
+        />
+        <meta
+          property="og:description"
+          content="6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com."
+        />
         <meta property="og:image" content="https://fatih-kurt.com/og.jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Fatih Kurt — Full Stack App Developer. Visit fatih-kurt.com to book a free intro call."
+        />
+        <meta property="og:logo" content="https://fatih-kurt.com/favicon.ico" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Fatih Kurt - Full Stack App Developer" />
-        <meta name="twitter:description" content="Full Stack App Developer with 6+ years of experience." />
+        <meta
+          name="twitter:title"
+          content="Fatih Kurt | Full Stack Developer for Web, Mobile &amp; APIs"
+        />
+        <meta
+          name="twitter:description"
+          content="6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com."
+        />
         <meta name="twitter:image" content="https://fatih-kurt.com/og.jpeg" />
       </Head>
       <Fonts />

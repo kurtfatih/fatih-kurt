@@ -7,8 +7,9 @@ const enContent = {
   },
   home: {
     head: {
-      headTitle: 'Fatih Kurt- Home',
-      headDescription: 'Fatih Kurt Home Page',
+      headTitle: 'Fatih Kurt | Full Stack Developer for Web, Mobile & APIs',
+      headDescription:
+        '6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com.',
     },
     headTitle: 'Fatih Kurt- Home',
     heroHeadline: 'HI I AM FATIH',
@@ -91,8 +92,9 @@ const trContent = {
   },
   home: {
     head: {
-      headTitle: 'Fatih Kurt- Ana Sayfa',
-      headDescription: 'Fatih Kurt Ana Sayfa',
+      headTitle: 'Fatih Kurt | Web, Mobil ve API için Full Stack Geliştirici',
+      headDescription:
+        'React, React Native ve Node.js ile startuplar ve ekipler için 6+ yıl üretim kalitesinde uygulamalar. Upwork Top Rated Plus. Projeler ve tanışma: fatih-kurt.com.',
     },
     heroHeadline: 'MERHABA BEN FATİH',
     heroSubText: 'VE BEN BİR OTODİDAKTIRIM',
