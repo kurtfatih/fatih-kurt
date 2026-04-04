@@ -243,7 +243,6 @@ const TAG_PALETTE = [
 
 const JobDetail: NextPage<JobDetailProps> = ({
   _createdAt,
-  _id,
   description,
   imageCollection,
   keyHighlights,
