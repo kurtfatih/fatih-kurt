@@ -1,56 +1,8 @@
-import { GlobalStyleProps } from '@chakra-ui/theme-tools'
-
-// add an alias for object responsive prop
 export const chakraConfig = {
   styles: {
-    global: (props: GlobalStyleProps) => ({
-      [`@media screen and (max-width: ${props.theme.breakpoints.xl})`]: {
-        body: {
-          backgroundPosition: '25%',
-        },
-      },
-      body: {
-        backgroundColor: '#000000',
-        backgroundImage: `linear-gradient(rgba(0,0,0,0.76), rgba(0,0,0,0.76)), url(/bg.jpeg)`,
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-        backgroundSize: 'cover',
-      },
-      'body > *': {
-        position: 'relative',
-        zIndex: 1,
-      },
-      'html, body': {
-        scrollbarWidth: 'none',
-        msOverflowStyle: 'none',
-      },
-      'html::-webkit-scrollbar, body::-webkit-scrollbar': {
-        display: 'none',
-      },
-      '@keyframes rotateBorder': {
-        '0%': { backgroundPosition: '0% 50%' },
-        '50%': { backgroundPosition: '100% 50%' },
-        '100%': { backgroundPosition: '0% 50%' },
-      },
-      '.animated-border-wrap': {
-        position: 'relative',
-        borderRadius: '9999px',
-        padding: '2px',
-        background: 'linear-gradient(270deg, #ff6ec4, #7873f5, #4adede, #ff6ec4)',
-        backgroundSize: '300% 300%',
-        animation: 'rotateBorder 3s ease infinite',
-      },
-      '.animated-border-inner': {
-        borderRadius: '9999px',
-        overflow: 'hidden',
-      },
-      li: {
-        listStyleType: 'none',
-      },
-      img: {
-        borderRadius: '0.2em 0.2em 0 0',
-      },
-    }),
+    global: {
+      body: { background: '#0b0b0d', color: '#fafafa', lineHeight: 1.5 },
+    },
   },
   colors: {
     white: '#fff',
@@ -58,8 +10,8 @@ export const chakraConfig = {
     purpleToBlue: 'linear-gradient(90deg, #321825 4.42%, #012A46 100%)',
   },
   fonts: {
-    heading: 'Roboto',
-    body: 'Roboto',
+    heading: 'Arial, Helvetica, sans-serif',
+    body: 'Arial, Helvetica, sans-serif',
   },
   fontSizes: {
     xs: '0.813em',

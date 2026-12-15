@@ -1,12 +1,9 @@
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
+import './portfolio.css'
 import type { AppProps } from 'next/app'
 import Head from 'next/head'
 import { NavBar } from '../components/Navbar'
 import { chakraConfig } from '../lib/chakra'
-import { Fonts } from '../components/Fonts'
-import { Layout } from '../components/Layout'
-import { Header } from '../components/Header'
-import { Section } from '../components/Section'
 import { useEffect, useMemo } from 'react'
 import { useRouter } from 'next/router'
 import * as gtag from '../lib/google/gtag'
@@ -68,7 +65,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#0b0b0d" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
           name="apple-mobile-web-app-status-bar-style"
@@ -100,15 +97,12 @@ function MyApp({ Component, pageProps }: AppProps) {
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={OG_IMAGE_URL} />
       </Head>
-      <Fonts />
-      <Layout>
-        <Header>
-          <NavBar />
-        </Header>
-        <Section>
+      <div className={router.pathname === '/' ? 'shell landing' : 'shell'}>
+        <NavBar />
+        <main>
           <Component {...pageProps} />
-        </Section>
-      </Layout>
+        </main>
+      </div>
     </ChakraProvider>
   )
 }

@@ -1,124 +1,51 @@
-import { Box, Flex, Text, Link as ChakraLink } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { NextPage } from 'next/types'
 import { useTranslate } from '../../hooks/useTranslate'
+import { Icon } from '../../components/Icon'
 
-const MotionBox = motion(Box)
-
-const variants = {
-  hidden: { opacity: 0 },
-  enter: { opacity: 1 },
-  exit: { opacity: 0 },
-}
-
-const About: NextPage = () => {
-  const router = useRouter()
-  const t = useTranslate(router.locale)
-  const a = t('aboutme')
-
+export default function About() {
+  const { locale } = useRouter()
+  const { header, greetings, social, languages, quote } =
+    useTranslate(locale)('aboutme')
   return (
-    <>
-      {/* Full-screen glassmorphism overlay over background image */}
-      <Box
-        position="fixed"
-        top="-50px"
-        left="-50px"
-        right="-50px"
-        bottom="-50px"
-        sx={{
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-        }}
-        background="rgba(0, 0, 0, 0.25)"
-        zIndex={-1}
-        pointerEvents="none"
-      />
-      <MotionBox
-        variants={variants}
-        initial="hidden"
-        animate="enter"
-        exit="exit"
-        transition={{ duration: 0.3 }}
-        height="100%"
-        overflowY="auto"
-        padding={{ base: '2em 1.5em', md: '3em 3em' }}
-        background="transparent"
-        position="relative"
-        zIndex={1}
-      >
-        {/* Page title */}
-        <Text fontSize={{ base: '3xl', md: '4xl' }} fontWeight="bold" color="white" mb={16}>
-          {a.header}
-        </Text>
-
-        {/* Greetings */}
-        <Box mb={8}>
-          <Flex alignItems="center" gap={3} mb={6}>
-            <Text fontSize="2xl">🧑</Text>
-            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
-              {a.greetings.headline}
-            </Text>
-          </Flex>
-          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
-            <Text>{a.greetings.subtext1}</Text>
-            <Text mt={2}>{a.greetings.subtext2}</Text>
-            <Text mt={1}>{a.greetings.subtext3}</Text>
-            <Text mt={1}>{a.greetings.subtext4}</Text>
-          </Box>
-        </Box>
-
-        {/* Social */}
-        <Box mb={8}>
-          <Flex alignItems="center" gap={3} mb={6}>
-            <Text fontSize="2xl">🌐</Text>
-            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
-              {a.social.headline}
-            </Text>
-          </Flex>
-          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
-            <Link href="https://www.youtube.com/channel/UCDyFIpOt_mOYvT_scc1MzcQ" passHref>
-              <ChakraLink target="_blank" display="block">{a.social.subLinkText1}</ChakraLink>
-            </Link>
-            <Link href="mailto:fatihkurt387@gmail.com" passHref>
-              <ChakraLink target="_blank" display="block">{a.social.subLinkText2}</ChakraLink>
-            </Link>
-            <Link href="https://www.linkedin.com/in/fatih-kurt387/" passHref>
-              <ChakraLink target="_blank" display="block">{a.social.subLinkText23}</ChakraLink>
-            </Link>
-          </Box>
-        </Box>
-
-        {/* Languages */}
-        <Box mb={8}>
-          <Flex alignItems="center" gap={3} mb={6}>
-            <Text fontSize="2xl">🗣️</Text>
-            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white">
-              {a.languages.headline}
-            </Text>
-          </Flex>
-          <Box pl={1} color="whiteAlpha.800" lineHeight="1.8">
-            <Text>{a.languages.subText1}</Text>
-            <Text>{a.languages.subText2}</Text>
-          </Box>
-        </Box>
-
-        {/* Quote */}
-        <Box mb={8}>
-          <Flex alignItems="center" gap={3} mb={6}>
-            <Text fontSize="2xl">💬</Text>
-            <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" color="white" lineHeight="1.4">
-              {a.quote.headline}
-            </Text>
-          </Flex>
-          <Text color="whiteAlpha.800" lineHeight="1.8" pl={1}>
-            {a.quote.subText1}
-          </Text>
-        </Box>
-      </MotionBox>
-    </>
+    <article className="subpage">
+      <h1>{header}</h1>
+      <section>
+        <h2>{greetings.headline}</h2>
+        <div>
+          <p>{greetings.subtext1}</p>
+          <p className="setupTitle">{greetings.subtext2}</p>
+          <p>{greetings.subtext3}</p>
+          <p>{greetings.subtext4}</p>
+        </div>
+      </section>
+      <section>
+        <h2>{quote.headline}</h2>
+        <p>{quote.subText1}</p>
+      </section>
+      <section>
+        <h2>{languages.headline}</h2>
+        <div>
+          <p>{languages.subText1}</p>
+          <p>{languages.subText2}</p>
+        </div>
+      </section>
+      <section>
+        <h2>{social.headline}</h2>
+        <div className="socialLinks">
+          <a href="mailto:fatihkurt387@gmail.com">
+            {social.subLinkText2}
+            <Icon name="arrow" size={17} />
+          </a>
+          <a href="https://www.linkedin.com/in/fatih-kurt387/">
+            {social.subLinkText23}
+            <Icon name="arrow" size={17} />
+          </a>
+          <a href="https://www.youtube.com/channel/UCDyFIpOt_mOYvT_scc1MzcQ">
+            {social.subLinkText1}
+            <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </section>
+    </article>
   )
 }
-
-export default About

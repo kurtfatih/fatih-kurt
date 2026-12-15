@@ -12,7 +12,7 @@ const en = {
   description:
     '6+ years shipping React, React Native, and Node.js apps for startups and teams. Upwork Top Rated Plus. Browse projects or book an intro at fatih-kurt.com.',
   ogImageAlt:
-    'Fatih Kurt — Full Stack App Developer. Visit fatih-kurt.com to book a free intro call.',
+    'Fatih Kurt, full stack developer working with React, React Native, and Node.js. Portrait and portfolio at fatih-kurt.com.',
   ogLocale: 'en_US',
 } as const
 
@@ -21,7 +21,7 @@ const tr = {
   description:
     'React, React Native ve Node.js ile startuplar ve ekipler için 6+ yıl üretim kalitesinde uygulamalar. Upwork Top Rated Plus. Projeler ve tanışma: fatih-kurt.com.',
   ogImageAlt:
-    'Fatih Kurt — Full Stack uygulama geliştirici. Tanışma görüşmesi için fatih-kurt.com.',
+    'React, React Native ve Node.js ile çalışan full stack geliştirici Fatih Kurt’un portresi ve portföy adresi fatih-kurt.com.',
   ogLocale: 'tr_TR',
 } as const
 
